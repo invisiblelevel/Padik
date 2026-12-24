@@ -15,8 +15,9 @@
         ['04', 'Перевод', 'Если переводной включён, перетащи карту того же достоинства на атаку до начала отбоя — или выбери её и кликни по атаке. Ход уйдёт следующему игроку.'],
         ['05', 'Только «Бито» и «Забрать»', 'Когда все карты покрыты, у атакующего появляется «Бито», у защищающегося — «Забрать». Других кнопок хода в игре нет: управляют карты.'],
         ['06', 'Фарт-Джокер', 'С шансом фарта игрок получает в руку Джокера. Он бьёт любую карту, а обычной картой его не покрыть. Подкинуть Джокера можно только к Джокеру.'],
+        ['07', 'Пагон', 'Уйти из игры с шестёркой на руках — значит повесить пагон. Позорный ярлык достаётся оставшемуся в дураках, боты обязательно прокомментируют, а ачивка «Пагонщик» ждёт самых упорных.'],
       ],
-      callout: 'Колода 24, 36 или 52. Стол — подоконник, ступеньки, пол или случайный выбор перед каждой партией. Случайный стол не повторяется два раза подряд.',
+      callout: 'Колода 24, 36 или 52. Стол — подоконник, ступеньки, пол или случайный выбор перед каждой партией. Случайный стол не повторяется два раза подряд. За победы дают дворовые рубли и ачивки — смотри «Статистику» в меню.',
     },
     poker: {
       leadTitle: 'Техасский холдем', lead: 'Безлимитный холдем для 2–6 игроков. У каждого две закрытые карты, в центре — пять общих. Собирается лучшая комбинация из пяти карт.',
@@ -73,8 +74,9 @@
         ['04', 'Passing on', 'If passing is enabled, drag a card of the same rank onto an attack before any card is covered — or select it and click the attack. The turn moves to the next player.'],
         ['05', 'Only “Done” and “Take”', 'Once every attack is covered, the attacker sees “Done” and the defender sees “Take”. There are no other move buttons: the cards do the work.'],
         ['06', 'Lucky Joker', 'With a roll of luck a player gets a Joker in hand. It beats any card and no ordinary card beats it. A Joker can only be tossed onto another Joker.'],
+        ['07', 'Pagon', 'Leaving the game with a six as your very last card means hanging a pagon. The shameful badge goes to whoever is left as the fool; bots will definitely comment, and the “Pagon Slinger” achievement awaits the persistent.'],
       ],
-      callout: 'Decks come in 24, 36 or 52 cards. Tables — windowsill, stairs, floor or a random pick before every game. The random table never repeats twice in a row.',
+      callout: 'Decks come in 24, 36 or 52 cards. Tables — windowsill, stairs, floor or a random pick before every game. The random table never repeats twice in a row. Wins pay yard rubles and unlock achievements — see Statistics in the main menu.',
     },
     poker: {
       leadTitle: 'Texas Hold’em', lead: 'No-limit Hold’em for 2–6 players. Everyone gets two private cards and shares five on the board. Make the best five-card hand.',

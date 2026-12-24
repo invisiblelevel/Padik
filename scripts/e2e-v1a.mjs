@@ -16,6 +16,7 @@ await page.setViewportSize({ width: 1360, height: 860 });
 await page.evaluate(() => {
   localStorage.setItem('padik.settings.v1', JSON.stringify({ uiScale: 100, cardScale: 100, localeMode: 'ru', tableTheme: 'random', botBanterEnabled: true, musicEnabled: true, musicVolume: 55, soundOn: true }));
   localStorage.removeItem('padik.playerName');
+  localStorage.removeItem('padik.profile.v1');
 });
 await page.reload({ waitUntil: 'domcontentloaded' });
 await page.waitForSelector('.menu-screen');
@@ -28,6 +29,12 @@ let audio = await audioState();
 check('menu music is attached and looping', audio && audio.loop && audio.duration > 160, JSON.stringify(audio));
 check('menu music is playing in the start menu', audio && !audio.paused && audio.volume > 0.05, JSON.stringify(audio));
 check('Russian auto/selected UI', (await page.locator('.hero-title').innerText()) === 'ПАДИК');
+
+await page.locator('.foot-profile').click();
+await page.waitForSelector('.profile-card');
+check('Statistics opens with the wallet and all 12 achievements', (await page.locator('.ach-card').count()) === 12 && (await page.locator('.wallet-main').innerText()).includes('0'));
+await page.locator('.profile-foot .btn').click();
+await page.waitForTimeout(220);
 
 // About + donation modal.
 await page.locator('.menu-foot .foot-link').first().click();
@@ -87,6 +94,8 @@ await page.waitForTimeout(1200);
 audio = await audioState();
 check('music pauses/fades away outside the start menu', audio && audio.paused, JSON.stringify(audio));
 check('new Durak table uses a photo, not green felt', await page.locator('.table-photo').count() === 1 && (await page.locator('.table-photo').getAttribute('src') || '').match(/(windowsill|stairs|floor)/));
+const firstCardBox = await page.locator('.hand button').first().boundingBox();
+check('hand cards are large enough to read suits', firstCardBox !== null && firstCardBox.width >= 90, JSON.stringify(firstCardBox));
 const contextButtons = await page.locator('.ctx-btn').allTextContents();
 check('no legacy action buttons in the live Durak table', !(await page.locator('.durak-screen button').allTextContents()).some((t) => /Ходить|Подкинуть|Покрыть|Перевести|Выбрать|Подтвердить/.test(t)));
 check('only contextual Бито/Забрать action buttons exist', contextButtons.every((t) => /^(Бито|Забрать)$/i.test(t.trim())), JSON.stringify(contextButtons));

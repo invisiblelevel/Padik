@@ -20,6 +20,7 @@
   } from '../format';
   import type { BanterLine, Card, GameSnapshot, PlayerPublic } from '../types';
   import { playSound } from '../sound';
+  import { ACHIEVEMENT_BY_ID } from '../achievements';
 
   const ru = {
     joker: 'Джокер', trumpCard: 'козырь', yourCard: 'твоя карта',
@@ -48,6 +49,14 @@
     hintOffline: 'Те же соперники, та же компания. Погнали ещё.',
     waitRematch: (host: string) => `Ждём, пока ${host} начнёт реванш…`,
     leaveSettingsHint: 'Настройки — в меню сверху справа.',
+    pagonFoolTitle: 'Дурак с пагоном…',
+    pagonWinTitle: 'Победа с пагоном!',
+    pagonFoolText: (names: string) => `Тебе пагон: ${names} вышли на шестёрке. Такое не отмывается.`,
+    pagonWinText: (fool: string) => `Ты вышел на шестёрке и повесил пагон. ${fool} остался в дураках — это надолго.`,
+    pagonNeutralText: (names: string, fool: string) => `Пагон повешен: ${names} вышли на шестёрке. ${fool} остался в дураках.`,
+    pagonBadgeTitle: 'Пагон: последняя карта — шестёрка',
+    pagonStamp: 'ПАГОН', pagonStampSub: 'последняя карта — 6',
+    rewardWin: 'Награда за победу', rewardNone: 'В этот раз без награды', unlockedLabel: 'Новая ачивка', pagonBonus: 'включая бонус за пагон',
   };
   const en = {
     joker: 'Joker', trumpCard: 'trump', yourCard: 'your card',
@@ -76,6 +85,14 @@
     hintOffline: 'Same rivals, same crew. Let’s go again.',
     waitRematch: (host: string) => `Waiting for ${host} to start a rematch…`,
     leaveSettingsHint: 'Settings are in the top-right menu.',
+    pagonFoolTitle: 'The fool, with a pagon…',
+    pagonWinTitle: 'A win with a pagon!',
+    pagonFoolText: (names: string) => `You’ve been pagon’d: ${names} went out on a six. That doesn’t wash off.`,
+    pagonWinText: (fool: string) => `You went out on a six and hung a pagon. ${fool} is left as the fool — that’ll stick.`,
+    pagonNeutralText: (names: string, fool: string) => `Pagon hung: ${names} went out on a six. ${fool} is left as the fool.`,
+    pagonBadgeTitle: 'Pagon: last card was a six',
+    pagonStamp: 'PAGON', pagonStampSub: 'last card — 6',
+    rewardWin: 'Win reward', rewardNone: 'No reward this time', unlockedLabel: 'New achievement', pagonBonus: 'includes pagon bonus',
   };
   const S = $derived(app.language === 'ru' ? ru : en);
 
@@ -94,6 +111,7 @@
   const isFool = $derived(snap.phase === 'finished' && snap.loserId === meId);
   const iWon = $derived(snap.phase === 'finished' && snap.winnerIds.includes(meId) && !isFool);
   const fool = $derived(players.find((p) => p.id === snap.loserId) ?? null);
+  const pagonBy = $derived(snap.pagonBy ?? []);
   const hostPlayer = $derived(players.find((p) => p.id === 'host') ?? null);
   const offline = $derived(app.kind === 'lan_client' && app.connection !== 'online');
   const tableBg = $derived(TABLE_IMAGES[app.activeTableTheme]);
@@ -544,13 +562,33 @@
   function seatIsActive(player: PlayerPublic) {
     return isPlaying && player.id === snap.turnId;
   }
-  const resultTitle = $derived(isFool ? S.foolTitle : iWon ? S.winTitle : S.neutralTitle);
+  function coinLabel(value: number) {
+    return new Intl.NumberFormat(app.language === 'ru' ? 'ru-RU' : 'en-US').format(value);
+  }
+  function achievementName(id: string) {
+    return ACHIEVEMENT_BY_ID[id]?.name[app.language] ?? id;
+  }
+  function playerNameById(id: string) {
+    const player = players.find((p) => p.id === id);
+    return player ? shownName(player.name) : (app.language === 'ru' ? 'Игрок' : 'Player');
+  }
+  const pagonWinMe = $derived(iWon && pagonBy.includes(meId));
+  const pagonAgainstMe = $derived(isFool && pagonBy.length > 0);
+  const pagonNames = $derived(pagonBy.map(playerNameById).join(app.language === 'ru' ? ' и ' : ' and '));
+  const resultTitle = $derived(
+    pagonAgainstMe ? S.pagonFoolTitle
+      : pagonWinMe ? S.pagonWinTitle
+        : isFool ? S.foolTitle
+          : iWon ? S.winTitle
+            : S.neutralTitle,
+  );
   const resultText = $derived.by(() => {
     const foolName = fool ? shownName(fool.name) : (app.language === 'ru' ? 'Соперник' : 'Your rival');
-    if (isFool) return S.foolText;
-    if (iWon) return S.winText(foolName);
-    return S.neutralText(foolName);
+    if (isFool) return pagonBy.length > 0 ? S.pagonFoolText(pagonNames) : S.foolText;
+    if (iWon) return pagonWinMe ? S.pagonWinText(foolName) : S.winText(foolName);
+    return pagonBy.length > 0 ? S.pagonNeutralText(pagonNames, foolName) : S.neutralText(foolName);
   });
+  const reward = $derived(app.lastReward);
   const uiScale = $derived(app.uiScale / 100);
 </script>
 
@@ -574,6 +612,7 @@
           <span class="opp-avatar" style={`background:${avatarGradient(player.id)}`}>{initials(shownName(player.name))}</span>
           <span class="opp-name">{shownName(player.name)}</span>
           <span class="opp-cards"><Icon name="cards" size={12} /> {player.cardCount}</span>
+          {#if pagonBy.includes(player.id)}<span class="opp-pagon" title={S.pagonBadgeTitle} aria-label={S.pagonBadgeTitle}>6</span>{/if}
           {#if active}<i class="active-dot" aria-hidden="true"></i>{/if}
           {#if banterLine && banterLine.botId === player.id}
             <div class="speech-bubble" role="status">{banterText(banterLine)}</div>
@@ -707,7 +746,32 @@
         <div class="result-emblem"><Icon name={isFool ? 'cards' : iWon ? 'crown' : 'trophy'} size={36} /></div>
         <div class="eyebrow no-line">{S.resultKicker}</div>
         <h2 id="durak-result-title">{resultTitle}</h2>
+        {#if pagonBy.length > 0}
+          <div class="pagon-stamp" class:against-me={pagonAgainstMe}>
+            <b>6</b><span><strong>{S.pagonStamp}</strong><small>{S.pagonStampSub}</small></span>
+          </div>
+        {/if}
         <p>{resultText}</p>
+        {#if reward}
+          <div class="reward-box" class:lost={!reward.win}>
+            {#if reward.win}
+              <div class="reward-main"><span>{S.rewardWin}</span><strong>+{coinLabel(reward.gameCoins)} ₽</strong></div>
+              {#if reward.pagonWin}<span class="reward-pagon">{S.pagonBonus}</span>{/if}
+            {:else}
+              <div class="reward-main lost"><span>{S.rewardNone}</span></div>
+            {/if}
+            {#if reward.unlocked.length > 0}
+              <div class="unlock-list">
+                {#each reward.unlocked as id}
+                  {@const def = ACHIEVEMENT_BY_ID[id]}
+                  {#if def}
+                    <div class="unlock-row"><span>{S.unlockedLabel}: <b>{achievementName(id)}</b></span><em>+{coinLabel(def.reward)} ₽</em></div>
+                  {/if}
+                {/each}
+              </div>
+            {/if}
+          </div>
+        {/if}
         {#if app.isHost()}
           <button class="btn btn-primary btn-lg btn-block result-primary" type="button" onclick={rematch} disabled={app.busy}>
             {#if app.busy}<span class="spinner"></span>{:else}<Icon name="refresh" size={19} />{/if} {S.rematch}
@@ -735,9 +799,9 @@
   }
   .durak-stage {
     --ck: var(--card-ratio, 1);
-    --pair-w: clamp(54px, 8.4vh, 84px);
-    --deck-w: clamp(46px, 6.8vh, 64px);
-    --hand-w: clamp(62px, 9.6vh, 96px);
+    --pair-w: clamp(62px, 9.4vh, 94px);
+    --deck-w: clamp(50px, 7.4vh, 68px);
+    --hand-w: clamp(76px, 11.4vh, 112px);
     flex: 1;
     min-height: 0;
     width: 100%;
@@ -774,6 +838,7 @@
   .opp-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #efe2ce; font-size: 12px; font-weight: 650; line-height: 1.1; }
   .opp-cards { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; height: 23px; padding: 0 7px; border: 1px solid rgba(244, 218, 172, 0.12); border-radius: 99px; background: rgba(5, 9, 7, 0.45); color: #e8bd80; font-family: var(--font-label); font-size: 11px; font-weight: 600; line-height: 1; }
   .opp-cards :global(svg) { opacity: 0.72; }
+  .opp-pagon { flex: 0 0 auto; display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1.5px dashed #d98b75; border-radius: 50%; background: rgba(108, 43, 33, 0.38); color: #ffc5af; font-family: Georgia, 'Times New Roman', serif; font-size: 13px; font-weight: 700; line-height: 1; transform: rotate(-8deg); }
   .active-dot { position: absolute; right: 6px; top: -3px; width: 8px; height: 8px; border: 2px solid #161c16; border-radius: 50%; background: #ffc873; box-shadow: 0 0 10px rgba(255, 190, 94, 0.8); animation: active-pulse 1.8s ease-in-out infinite; }
   .speech-bubble {
     position: absolute;
@@ -814,7 +879,7 @@
   .table-zone::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 46px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 243, 217, 0.12); }
 
   .deck-zone { position: absolute; z-index: 3; left: clamp(10px, 2.4vw, 30px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 8px 7px; border: 1px solid rgba(255, 235, 203, 0.1); border-radius: 13px; background: rgba(7, 11, 9, 0.42); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28); }
-  .deck-t { --deck-w: clamp(46px, 6.8vh, 64px); --ck: var(--card-ratio, 1); position: relative; width: calc(var(--deck-w) * var(--ck) * 1.95); height: calc(var(--deck-w) * var(--ck) * 1.6); }
+  .deck-t { --deck-w: clamp(50px, 7.4vh, 68px); --ck: var(--card-ratio, 1); position: relative; width: calc(var(--deck-w) * var(--ck) * 1.95); height: calc(var(--deck-w) * var(--ck) * 1.6); }
   .deck-t :global(.playing-card) { --cw: var(--deck-w); }
   .deck-pile { position: absolute; z-index: 2; left: 0; top: 50%; transform: translateY(-50%); filter: drop-shadow(2px 2px 0 rgba(6, 11, 8, 0.65)) drop-shadow(4px 4px 0 rgba(6, 11, 8, 0.42)); }
   .trump-peek { position: absolute; z-index: 1; left: 28%; top: 50%; transform: translateY(-50%) rotate(9deg); filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4)); }
@@ -888,12 +953,27 @@
   .drag-ghost.over-target { filter: drop-shadow(0 0 16px rgba(255, 196, 105, 0.62)) drop-shadow(0 16px 17px rgba(0, 0, 0, 0.5)); }
 
   .result-overlay { position: absolute; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(2, 5, 4, 0.72); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); animation: fade-in 0.22s ease both; }
-  .result-card { width: min(420px, 100%); padding: 27px 25px 19px; display: flex; flex-direction: column; align-items: center; text-align: center; border: 1px solid rgba(244, 223, 189, 0.2); border-radius: 22px; background: radial-gradient(ellipse at 50% 0%, rgba(231, 165, 77, 0.14), transparent 48%), linear-gradient(160deg, #1d241e, #0f1411 78%); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07); animation: modal-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .result-card { width: min(430px, 100%); max-height: 100%; overflow-y: auto; padding: 25px 25px 19px; display: flex; flex-direction: column; align-items: center; text-align: center; border: 1px solid rgba(244, 223, 189, 0.2); border-radius: 22px; background: radial-gradient(ellipse at 50% 0%, rgba(231, 165, 77, 0.14), transparent 48%), linear-gradient(160deg, #1d241e, #0f1411 78%); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07); animation: modal-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; scrollbar-width: thin; }
   .result-emblem { display: grid; place-items: center; width: 74px; height: 74px; margin-bottom: 14px; border: 1px solid rgba(244, 211, 154, 0.46); border-radius: 50%; background: radial-gradient(circle at 36% 28%, #8e683c, #3b2b1a 72%); color: #ffe0ac; box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.14), 0 8px 24px rgba(0, 0, 0, 0.4); }
   .result-card.lose .result-emblem { border-color: rgba(158, 182, 170, 0.35); background: radial-gradient(circle at 36% 28%, #3f5c4e, #1d3027 72%); color: #c5d8cc; }
   .result-card .eyebrow { margin-bottom: 6px; }
   .result-card h2 { font-family: var(--font-display); font-size: clamp(27px, 4vw, 35px); font-weight: 400; line-height: 1.08; color: #f9ecda; }
   .result-card p { max-width: 330px; margin-top: 9px; color: #b8ae9d; font-size: 13px; line-height: 1.58; }
+  .pagon-stamp { display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; padding: 4px 12px 4px 7px; border: 2px dashed rgba(226, 129, 105, 0.75); border-radius: 10px; background: rgba(108, 44, 34, 0.22); color: #f0b8a1; transform: rotate(-1.5deg); text-align: left; }
+  .pagon-stamp > b { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgba(240, 155, 130, 0.55); border-radius: 50%; font-family: Georgia, 'Times New Roman', serif; font-size: 26px; font-weight: 700; line-height: 1; }
+  .pagon-stamp > span { display: flex; flex-direction: column; gap: 1px; line-height: 1.1; }
+  .pagon-stamp strong { font-family: var(--font-label); font-size: 12px; font-weight: 700; letter-spacing: 0.16em; }
+  .pagon-stamp small { color: #c69180; font-family: var(--font-label); font-size: 8px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .pagon-stamp.against-me { opacity: 0.86; }
+  .reward-box { width: 100%; margin-top: 12px; padding: 8px 10px; border: 1px solid rgba(244, 223, 189, 0.11); border-radius: 11px; background: rgba(5, 9, 7, 0.32); display: flex; flex-direction: column; gap: 5px; }
+  .reward-main { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; color: #b5ab98; font-family: var(--font-label); font-size: 9.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+  .reward-main strong { color: #ffd28e; font-family: var(--font-label); font-size: 16px; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
+  .reward-main.lost { justify-content: center; color: #8e8779; }
+  .reward-pagon { color: #c69683; font-family: var(--font-label); font-size: 9px; text-align: left; }
+  .unlock-list { display: flex; flex-direction: column; gap: 3px; border-top: 1px solid rgba(244, 223, 189, 0.08); padding-top: 5px; }
+  .unlock-row { display: flex; justify-content: space-between; gap: 8px; color: #c8bca8; font-size: 10px; line-height: 1.35; text-align: left; }
+  .unlock-row b { color: #f2d39c; font-weight: 600; }
+  .unlock-row em { color: #e4bd80; font-family: var(--font-label); font-size: 9.5px; font-style: normal; white-space: nowrap; }
   .result-primary { margin-top: 20px; min-height: 52px; }
   .result-hint { margin-top: 8px; color: #777164; font-size: 10.5px; line-height: 1.4; }
   .result-wait { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 20px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; color: #c9bda8; font-size: 11.5px; line-height: 1.4; }
@@ -909,25 +989,26 @@
   @keyframes hand-shake { 10%, 90% { transform: translateX(-2px) rotate(-1deg); } 20%, 80% { transform: translateX(4px) rotate(1deg); } 30%, 50%, 70% { transform: translateX(-6px) rotate(-1.5deg); } 40%, 60% { transform: translateX(6px) rotate(1.5deg); } }
 
   @media (max-width: 900px) {
-    .durak-stage { --pair-w: clamp(48px, 7.2vh, 64px); --deck-w: clamp(40px, 5.8vh, 52px); padding-left: 10px; padding-right: 10px; }
+    .durak-stage { --pair-w: clamp(56px, 8.3vh, 74px); --deck-w: clamp(46px, 6.6vh, 58px); padding-left: 10px; padding-right: 10px; }
     .pair-field { padding-left: 104px; padding-right: 16px; }
     .deck-zone { left: 10px; padding: 6px 6px 5px; }
-    .deck-t { --deck-w: clamp(40px, 5.8vh, 52px); }
+    .deck-t { --deck-w: clamp(46px, 6.6vh, 58px); }
     .opp-name { font-size: 11px; }
   }
   @media (max-width: 640px) {
-    .durak-stage { --pair-w: clamp(43px, 6.1dvh, 54px); --deck-w: clamp(33px, 4.7dvh, 42px); --hand-w: clamp(48px, 13vw, 61px); gap: 4px; padding: 48px calc(7px + var(--safe-right)) calc(4px + var(--safe-bottom)) calc(7px + var(--safe-left)); }
+    .durak-stage { --pair-w: clamp(49px, 6.9dvh, 60px); --deck-w: clamp(36px, 5.1dvh, 45px); --hand-w: clamp(56px, 14.8vw, 70px); gap: 4px; padding: 48px calc(7px + var(--safe-right)) calc(4px + var(--safe-bottom)) calc(7px + var(--safe-left)); }
     .opponents { gap: 4px; min-height: 38px; padding: 0 1px 1px; }
     .opponent { min-height: 35px; padding: 3px 7px 3px 3px; gap: 4px; }
     .opp-avatar { width: 26px; height: 26px; font-size: 8px; }
     .opp-name { font-size: 10.5px; max-width: 74px; }
     .opp-cards { height: 20px; padding: 0 5px; gap: 2px; font-size: 9.5px; }
     .opp-cards :global(svg) { width: 10px; height: 10px; }
+    .opp-pagon { width: 18px; height: 18px; font-size: 11px; border-width: 1px; }
     .active-dot { width: 7px; height: 7px; right: 4px; top: -2px; }
     .speech-bubble { font-size: 10.5px; padding: 6px 8px; max-width: 68vw; }
     .table-zone { border-radius: 18px; min-height: 150px; }
     .deck-zone { left: 6px; padding: 4px 4px 3px; gap: 3px; border-radius: 10px; }
-    .deck-t { --deck-w: clamp(33px, 4.7dvh, 42px); }
+    .deck-t { --deck-w: clamp(36px, 5.1dvh, 45px); }
     .deck-badge { min-width: 21px; height: 21px; font-size: 10.5px; border-width: 1.5px; }
     .trump-label { font-size: 7.5px; gap: 3px; letter-spacing: 0.04em; }
     .trump-label b { font-size: 15px; }
@@ -952,17 +1033,23 @@
     .result-emblem :global(svg) { width: 29px; height: 29px; }
     .result-card h2 { font-size: 26px; }
     .result-card p { font-size: 12px; }
+    .pagon-stamp { margin-top: 6px; padding: 3px 10px 3px 5px; }
+    .pagon-stamp > b { width: 31px; height: 31px; font-size: 22px; }
+    .pagon-stamp strong { font-size: 10.5px; }
+    .reward-box { margin-top: 9px; padding: 7px 8px; }
+    .reward-main { font-size: 8.5px; }
+    .reward-main strong { font-size: 14px; }
     .result-primary { min-height: 50px; margin-top: 17px; }
   }
   @media (max-height: 650px) and (min-width: 641px) {
-    .durak-stage { --pair-w: clamp(40px, 6.2vh, 52px); --deck-w: clamp(35px, 5.3vh, 45px); --hand-w: clamp(48px, 12vh, 64px); gap: 2px; padding-top: 46px; padding-bottom: 3px; }
+    .durak-stage { --pair-w: clamp(46px, 7vh, 60px); --deck-w: clamp(40px, 5.9vh, 50px); --hand-w: clamp(58px, 13vh, 76px); gap: 2px; padding-top: 46px; padding-bottom: 3px; }
     .opponent { min-height: 35px; padding: 3px 8px 3px 3px; }
     .opp-avatar { width: 27px; height: 27px; font-size: 8.5px; }
     .opp-name { font-size: 11px; }
     .table-zone { min-height: 130px; }
     .pair-field { padding-top: 8px; padding-bottom: 8px; }
     .deck-zone { padding: 5px 6px 4px; }
-    .deck-t { --deck-w: clamp(35px, 5.3vh, 45px); }
+    .deck-t { --deck-w: clamp(40px, 5.9vh, 50px); }
     .empty-table { gap: 1px; padding: 4px 10px; }
     .empty-table strong { font-size: 18px; }
     .empty-table span { font-size: 9px; }
@@ -972,8 +1059,8 @@
     .hand { padding-top: calc(16px + var(--hand-w) * var(--ck) * 0.15); min-height: calc(var(--hand-w) * var(--ck) * 1.42 + 20px); }
   }
   @media (max-height: 680px) and (max-width: 640px) {
-    .durak-stage { --hand-w: clamp(44px, 11.5vw, 55px); --pair-w: clamp(38px, 5.4dvh, 47px); --deck-w: clamp(30px, 4.5dvh, 37px); padding-top: 45px; }
-    .deck-t { --deck-w: clamp(30px, 4.5dvh, 37px); }
+    .durak-stage { --hand-w: clamp(50px, 13vw, 62px); --pair-w: clamp(43px, 6dvh, 50px); --deck-w: clamp(33px, 4.8dvh, 40px); padding-top: 45px; }
+    .deck-t { --deck-w: clamp(33px, 4.8dvh, 40px); }
     .opponents { min-height: 34px; }
     .table-zone { min-height: 118px; }
     .pair-field { padding-top: 6px; padding-bottom: 6px; }

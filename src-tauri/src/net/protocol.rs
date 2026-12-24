@@ -393,6 +393,9 @@ pub struct GameSnapshot {
     pub lucky_ids: Vec<String>,
     #[serde(default)]
     pub banter: Option<BanterLine>,
+    /// Durak only: players who left the game with a six as their last card.
+    #[serde(default)]
+    pub pagon_by: Vec<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

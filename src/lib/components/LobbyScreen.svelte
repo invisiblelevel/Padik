@@ -388,7 +388,9 @@
   .lobby-screen {
     position: relative;
     height: 100dvh;
-    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     background:
       radial-gradient(ellipse at 48% -8%, rgba(231, 165, 77, 0.14), transparent 46%),
       radial-gradient(ellipse at 106% 76%, rgba(45, 88, 67, 0.31), transparent 42%),
@@ -405,8 +407,8 @@
       radial-gradient(ellipse at 73% 38%, rgba(52, 91, 70, 0.12), transparent 42%);
   }
   .lobby-top {
-    position: sticky;
-    top: 0;
+    position: relative;
+    flex: 0 0 auto;
     z-index: 20;
     display: flex;
     align-items: center;
@@ -437,10 +439,25 @@
 
   .lobby-main {
     position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(231, 165, 77, 0.46) transparent;
     width: min(1100px, 100%);
     margin: 0 auto;
     padding: 13px calc(28px + var(--safe-right)) 42px calc(28px + var(--safe-left));
   }
+  .lobby-main::-webkit-scrollbar { width: 10px; }
+  .lobby-main::-webkit-scrollbar-track { background: transparent; }
+  .lobby-main::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 99px;
+    background: rgba(231, 165, 77, 0.46);
+    background-clip: padding-box;
+  }
+  .lobby-main::-webkit-scrollbar-thumb:hover { background: rgba(255, 203, 130, 0.7); background-clip: padding-box; }
   .lobby-heading { margin: 4px 0 19px; animation: fade-up 0.5s cubic-bezier(0.2, 0.75, 0.2, 1) both; }
   .lobby-heading h1 {
     margin-top: 8px;

@@ -1114,6 +1114,7 @@ impl PokerEngine {
             revealed_hands: self.revealed.clone(),
             lucky_ids,
             banter: self.banter.clone(),
+            pagon_by: Vec::new(),
         }
     }
 }

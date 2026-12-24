@@ -20,6 +20,14 @@ RU
 Покер
 • Фолд / Чек / Колл / Рейз — внизу. Рейз открывает ползунок и быстрые кнопки. Безлимитный холдем, стек 1 000, блайнды 10/20 растут каждые 8 раздач.
 
+Пагон
+• Если последняя карта, которой ты вышел из Дурака, — шестёрка, ты вешаешь пагон на оставшегося в дураках. В результате появится красная печать «6 · ПАГОН», боты прокомментируют, а победитель получит бонус и прогресс к ачивкам.
+
+Статистика, рубли и ачивки
+• В главном меню — «Статистика»: дворовые рубли (игровые, не выводятся), игры, победы/поражения, серия, пагоны и 12 ачивок с иконками и прогрессом.
+• За победу платят 120 ₽ в Дураке / 150 ₽ в холдеме, +80 ₽ за каждого «Мастера» за столом, +60 ₽ за победу с пагоном и небольшой бонус за серию. Ачивки дают дополнительные рубли.
+• Пороги ачивок намеренно высокие: 10 побед с «Мастером» — только пачка семок, 30 — пачка сигарет, 7 побед подряд — бутылка пива; есть пагонщик, король двора, покерное чутьё и другие. Прогресс хранится локально.
+
 Меню и настройки
 • Сверху справа: музыка меню, настройки, «Об игре».
 • «Об игре» — краткое описание, разработчик INV.LVL, правила и кнопка «Поддержать проект».
@@ -58,6 +66,14 @@ Durak controls
 
 Poker
 • Fold / Check / Call / Raise at the bottom. Raise opens a slider with quick buttons. No-limit Hold’em, 1,000 starting stack, blinds 10/20 rising every 8 hands.
+
+Pagon
+• If the last card that takes you out of Durak is a six, you hang a pagon on whoever is left as the fool. The result gets a red “6 · PAGON” stamp, bots comment, and the winner earns a bonus plus progress towards achievements.
+
+Statistics, yard rubles and achievements
+• “Statistics” in the main menu: yard rubles (in-game only, no cash-out), games, wins/losses, streak, pagons and 12 achievements with custom icons and progress.
+• A win pays 120 ₽ in Durak / 150 ₽ in Hold’em, +80 ₽ per Master at the table, +60 ₽ for a pagon win and a small streak bonus. Achievements add extra rubles.
+• Thresholds are deliberately high: 10 Master wins just get you a bag of seeds, 30 get the cigarettes, 7 wins in a row get the beer; there are also pagon badges, Yard King, Poker Instinct and more. Progress is stored locally.
 
 Menu and settings
 • Top right: menu music, settings, About.

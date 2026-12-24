@@ -5,6 +5,7 @@
   import { app } from '../state.svelte';
   import { initials } from '../format';
   import { playSound } from '../sound';
+  import { profile } from '../profile.svelte';
 
   const ru = {
     kicker: 'Подъезд', since: 'с 1998 года', title: 'ПАДИК',
@@ -13,7 +14,7 @@
     play: 'Сесть за стол', playSub: 'с ботами · офлайн', net: 'По сети', netSub: 'Wi-Fi или точка доступа',
     meta: ['Дурак', 'Техасский холдем', '3 уровня ботов', 'Фарт 7%'],
     noteLabel: 'памятка', noteTitle: 'Правила падика', note: ['Не крысят.', 'Не палят карты.', 'Фарт — дело случая.'], noteSign: '— двор помнит',
-    foot: 'Без аккаунтов. Без интернета. Всё по-своему.', footLuck: 'Как работает фарт?', about: 'Об игре', version: 'v1.0A · Падик',
+    foot: 'Без аккаунтов. Без интернета. Всё по-своему.', footLuck: 'Как работает фарт?', about: 'Об игре', profile: 'Статистика', version: 'v1.0A · Падик',
     nickLabel: 'позывной', settings: 'Настройки', rules: 'Правила', musicOn: 'Выключить музыку', musicOff: 'Включить музыку',
     nameTitle: 'Как тебя звать?', nameKicker: 'Твой позывной', nameHelp: 'Так тебя увидят за столом. Можно дворовое погоняло — никто не осудит.',
     nameField: 'Позывной', namePlaceholder: 'Например, Бродяга', cancel: 'Отмена', save: 'Запомнить', changeName: 'Изменить позывной', close: 'Закрыть',
@@ -26,13 +27,14 @@
     play: 'Take a seat', playSub: 'vs bots · offline', net: 'Play by network', netSub: 'Wi‑Fi or hotspot',
     meta: ['Durak', 'Texas Hold’em', '3 bot levels', 'Luck 7%'],
     noteLabel: 'house rules', noteTitle: 'Padik rules', note: ['No cheating.', 'No flashing cards.', 'Luck is a coin toss.'], noteSign: '— the yard remembers',
-    foot: 'No accounts. No internet. Just your own rules.', footLuck: 'How does luck work?', about: 'About', version: 'v1.0A · Padik',
+    foot: 'No accounts. No internet. Just your own rules.', footLuck: 'How does luck work?', about: 'About', profile: 'Statistics', version: 'v1.0A · Padik',
     nickLabel: 'nickname', settings: 'Settings', rules: 'Rules', musicOn: 'Turn music off', musicOff: 'Turn music on',
     nameTitle: 'What’s your name?', nameKicker: 'Your nickname', nameHelp: 'This is how the table will see you. A yard alias is perfectly fine.',
     nameField: 'Nickname', namePlaceholder: 'e.g. Brod', cancel: 'Cancel', save: 'Save it', changeName: 'Change nickname', close: 'Close',
     saved: 'Nickname saved. You’re in.', nowPlaying: 'Night Window',
   };
   const S = $derived(app.language === 'ru' ? ru : en);
+  const coinsLabel = $derived(new Intl.NumberFormat(app.language === 'ru' ? 'ru-RU' : 'en-US').format(profile.coins));
 
   let nameOpen = $state(false);
   let draftName = $state('');
@@ -146,6 +148,7 @@
   <footer class="menu-foot up" style="--d:.58s">
     <span class="foot-line"><i></i> {S.foot}</span>
     <button type="button" class="foot-link" onclick={() => app.openAbout()}>{S.about}</button>
+    <button type="button" class="foot-link foot-profile" onclick={() => app.openProfile()}>{S.profile} · {coinsLabel} ₽</button>
     <button type="button" class="foot-link" onclick={() => app.openRules('luck')}>{S.footLuck}</button>
     <button type="button" class="now-playing" class:playing={app.musicEnabled} onclick={() => app.toggleMusic()} aria-label={app.musicEnabled ? S.musicOn : S.musicOff}>
       <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>

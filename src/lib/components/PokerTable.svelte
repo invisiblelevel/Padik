@@ -8,6 +8,7 @@
   import { avatarGradient, cardLabel, displayPlayerName, initials, plural, sortPokerHand } from '../format';
   import type { BanterLine, Card, GameSnapshot, PlayerPublic } from '../types';
   import { playSound } from '../sound';
+  import { ACHIEVEMENT_BY_ID } from '../achievements';
 
   const ru = {
     joker: 'Джокер', boardAria: 'Общие карты', yourCards: 'Твои карманные карты', pot: 'Банк',
@@ -22,6 +23,7 @@
     hostWait: 'Ждём хозяина…', stack: 'Стек', bet: (v: string) => `ставка ${v}`, foldedCard: 'карты сброшены', inPlay: 'в игре', outOfPlay: 'вне игры', potYours: 'банк твой',
     opponentAria: (name: string, stack: string, active: boolean) => `${name}, стек ${stack}, ${active ? 'ходит' : 'ждёт'}`,
     resultKicker: 'Турнир окончен', winTitle: 'Стол твой!', loseTitle: 'В этот раз не твоя',
+    rewardWin: 'Награда за турнир', rewardNone: 'В этот раз без награды', unlockedLabel: 'Новая ачивка',
     winText: 'Ты собрал все фишки за столом. Красиво!', loseText: (winner: string) => `${winner} забирает всё. Не везёт в картах — повезёт в следующей партии.`,
     noWinner: 'Фишки посчитаны. Победитель уже известен.', handsPlayed: 'раздач сыграно', yourTotal: 'твой итог',
     hintHost: 'Гости останутся за столом — новая партия начнётся сразу.', hintOffline: 'Все снова получают по 1 000 фишек. Погнали.',
@@ -41,6 +43,7 @@
     hostWait: 'Waiting for the host…', stack: 'Stack', bet: (v: string) => `bet ${v}`, foldedCard: 'cards folded', inPlay: 'in play', outOfPlay: 'out', potYours: 'pot is yours',
     opponentAria: (name: string, stack: string, active: boolean) => `${name}, stack ${stack}, ${active ? 'active' : 'waiting'}`,
     resultKicker: 'Tournament over', winTitle: 'The table is yours!', loseTitle: 'Not your night',
+    rewardWin: 'Tournament reward', rewardNone: 'No reward this time', unlockedLabel: 'New achievement',
     winText: 'You collected every chip at the table. Beautiful.', loseText: (winner: string) => `${winner} takes it all. Cards were cold — next game they’ll be hot.`,
     noWinner: 'Chips are counted. The winner is known.', handsPlayed: 'hands played', yourTotal: 'your stack',
     hintHost: 'Guests stay at the table — the new game starts right away.', hintOffline: 'Everyone gets 1,000 chips again. Let’s go.',
@@ -216,6 +219,10 @@
     if (winner) return S.loseText(shownName(winner.name));
     return S.noWinner;
   });
+  const reward = $derived(app.lastReward);
+  function achievementName(id: string) {
+    return ACHIEVEMENT_BY_ID[id]?.name[app.language] ?? id;
+  }
   const uiScale = $derived(app.uiScale / 100);
 </script>
 
@@ -368,6 +375,23 @@
         <div class="eyebrow no-line">{S.resultKicker}</div>
         <h2 id="poker-result-title">{iWonTournament ? S.winTitle : S.loseTitle}</h2>
         <p>{resultText}</p>
+        {#if reward}
+          <div class="reward-box" class:lost={!reward.win}>
+            {#if reward.win}
+              <div class="reward-main"><span>{S.rewardWin}</span><strong>+{fmt(reward.gameCoins)} ₽</strong></div>
+            {:else}
+              <div class="reward-main lost"><span>{S.rewardNone}</span></div>
+            {/if}
+            {#if reward.unlocked.length > 0}
+              <div class="unlock-list">
+                {#each reward.unlocked as id}
+                  {@const def = ACHIEVEMENT_BY_ID[id]}
+                  {#if def}<div class="unlock-row"><span>{S.unlockedLabel}: <b>{achievementName(id)}</b></span><em>+{fmt(def.reward)} ₽</em></div>{/if}
+                {/each}
+              </div>
+            {/if}
+          </div>
+        {/if}
         <div class="result-stats">
           <span><b>{poker.handNo}</b> {S.handsPlayed}</span><i></i><span><b>{fmt(me?.stack ?? 0)}</b> {S.yourTotal}</span>
         </div>
@@ -439,7 +463,7 @@
 
 <style>
   .poker-screen { position: relative; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: radial-gradient(ellipse at 50% 20%, #1d211c 0%, #0d100e 55%, #060807 100%); color: var(--cream); isolation: isolate; }
-  .poker-stage { --ck: var(--card-ratio, 1); --board-w: clamp(52px, 8.2vh, 82px); --hole-w: clamp(58px, 9.4vh, 94px); flex: 1; min-height: 0; width: 100%; max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 7px; padding: 54px calc(16px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(16px + var(--safe-left)); }
+  .poker-stage { --ck: var(--card-ratio, 1); --board-w: clamp(58px, 9.2vh, 90px); --hole-w: clamp(68px, 11vh, 106px); flex: 1; min-height: 0; width: 100%; max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 7px; padding: 54px calc(16px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(16px + var(--safe-left)); }
 
   .opponents { position: relative; z-index: 45; flex: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; min-height: 46px; padding: 1px 2px 2px; }
   .opponent { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 42px; max-width: 250px; padding: 4px 11px 4px 4px; border: 1px solid rgba(244, 223, 189, 0.12); border-radius: 99px; background: rgba(10, 14, 12, 0.68); box-shadow: 0 5px 14px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.045); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); transition: border-color 0.2s ease, opacity 0.2s ease, background 0.2s ease; animation: fade-up 0.35s ease both; }
@@ -514,12 +538,20 @@
   .my-stack.stack-empty strong { color: #b4a68f; }
 
   .result-overlay { position: absolute; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(2, 5, 4, 0.72); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); animation: fade-in 0.22s ease both; }
-  .result-card { width: min(430px, 100%); padding: 27px 25px 19px; display: flex; flex-direction: column; align-items: center; text-align: center; border: 1px solid rgba(244, 223, 189, 0.2); border-radius: 22px; background: radial-gradient(ellipse at 50% 0%, rgba(231, 165, 77, 0.14), transparent 48%), linear-gradient(160deg, #1d241e, #0f1411 78%); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07); animation: modal-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .result-card { width: min(430px, 100%); max-height: 100%; overflow-y: auto; padding: 25px 25px 19px; display: flex; flex-direction: column; align-items: center; text-align: center; border: 1px solid rgba(244, 223, 189, 0.2); border-radius: 22px; background: radial-gradient(ellipse at 50% 0%, rgba(231, 165, 77, 0.14), transparent 48%), linear-gradient(160deg, #1d241e, #0f1411 78%); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07); animation: modal-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; scrollbar-width: thin; }
   .result-emblem { display: grid; place-items: center; width: 74px; height: 74px; margin-bottom: 14px; border: 1px solid rgba(244, 211, 154, 0.46); border-radius: 50%; background: radial-gradient(circle at 36% 28%, #8e683c, #3b2b1a 72%); color: #ffe0ac; box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.14), 0 8px 24px rgba(0, 0, 0, 0.4); }
   .result-card.lose .result-emblem { border-color: rgba(158, 182, 170, 0.35); background: radial-gradient(circle at 36% 28%, #3f5c4e, #1d3027 72%); color: #c5d8cc; }
   .result-card .eyebrow { margin-bottom: 6px; }
   .result-card h2 { font-family: var(--font-display); font-size: clamp(27px, 4vw, 35px); font-weight: 400; line-height: 1.08; color: #f9ecda; }
   .result-card p { max-width: 330px; margin-top: 9px; color: #b8ae9d; font-size: 13px; line-height: 1.58; }
+  .reward-box { width: 100%; margin-top: 11px; padding: 8px 10px; border: 1px solid rgba(244, 223, 189, 0.11); border-radius: 11px; background: rgba(5, 9, 7, 0.32); display: flex; flex-direction: column; gap: 5px; }
+  .reward-main { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; color: #b5ab98; font-family: var(--font-label); font-size: 9.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+  .reward-main strong { color: #ffd28e; font-family: var(--font-label); font-size: 16px; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
+  .reward-main.lost { justify-content: center; color: #8e8779; }
+  .unlock-list { display: flex; flex-direction: column; gap: 3px; border-top: 1px solid rgba(244, 223, 189, 0.08); padding-top: 5px; }
+  .unlock-row { display: flex; justify-content: space-between; gap: 8px; color: #c8bca8; font-size: 10px; line-height: 1.35; text-align: left; }
+  .unlock-row b { color: #f2d39c; font-weight: 600; }
+  .unlock-row em { color: #e4bd80; font-family: var(--font-label); font-size: 9.5px; font-style: normal; white-space: nowrap; }
   .result-stats { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: #918b7e; font-family: var(--font-label); font-size: 9.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
   .result-stats b { color: #f0c787; font-size: 13px; font-weight: 600; margin-right: 2px; }
   .result-stats i { width: 3px; height: 3px; border-radius: 50%; background: #796f5c; }
@@ -560,12 +592,12 @@
   @keyframes dot-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.35; } 30% { transform: translateY(-3px); opacity: 1; } }
 
   @media (max-width: 900px) {
-    .poker-stage { --board-w: clamp(48px, 7.2vh, 64px); --hole-w: clamp(54px, 8.2vh, 76px); padding-left: 10px; padding-right: 10px; }
+    .poker-stage { --board-w: clamp(54px, 8vh, 72px); --hole-w: clamp(62px, 9.4vh, 86px); padding-left: 10px; padding-right: 10px; }
     .board-area { padding-left: 20px; padding-right: 20px; }
     .opp-name { font-size: 11px; }
   }
   @media (max-width: 640px) {
-    .poker-stage { --board-w: clamp(43px, 6.7dvh, 55px); --hole-w: clamp(54px, 14vw, 68px); gap: 4px; padding: 48px calc(7px + var(--safe-right)) calc(4px + var(--safe-bottom)) calc(7px + var(--safe-left)); }
+    .poker-stage { --board-w: clamp(47px, 7.3dvh, 60px); --hole-w: clamp(62px, 16vw, 78px); gap: 4px; padding: 48px calc(7px + var(--safe-right)) calc(4px + var(--safe-bottom)) calc(7px + var(--safe-left)); }
     .opponents { gap: 4px; min-height: 38px; justify-content: flex-start; }
     .opponent { min-height: 35px; padding: 3px 8px 3px 3px; gap: 4px; max-width: 210px; }
     .opp-avatar { width: 26px; height: 26px; font-size: 8px; }
@@ -609,6 +641,9 @@
     .result-emblem :global(svg) { width: 29px; height: 29px; }
     .result-card h2 { font-size: 26px; }
     .result-card p { font-size: 12px; }
+    .reward-box { margin-top: 8px; padding: 7px 8px; }
+    .reward-main { font-size: 8.5px; }
+    .reward-main strong { font-size: 14px; }
     .result-primary { min-height: 50px; margin-top: 16px; }
     .raise-overlay { align-items: flex-end; padding: 8px; }
     .raise-sheet { width: 100%; padding: 20px 16px calc(15px + var(--safe-bottom)); border-radius: 20px; }
@@ -621,7 +656,7 @@
     .raise-actions .btn { width: 100%; min-height: 45px; }
   }
   @media (max-height: 650px) and (min-width: 641px) {
-    .poker-stage { --board-w: clamp(42px, 8vh, 56px); --hole-w: clamp(48px, 12vh, 64px); gap: 2px; padding-top: 46px; padding-bottom: 3px; }
+    .poker-stage { --board-w: clamp(48px, 9vh, 64px); --hole-w: clamp(58px, 14vh, 76px); gap: 2px; padding-top: 46px; padding-bottom: 3px; }
     .opponent { min-height: 35px; padding: 3px 8px 3px 3px; }
     .opp-avatar { width: 27px; height: 27px; font-size: 8.5px; }
     .opp-name { font-size: 11px; }
@@ -639,7 +674,7 @@
     .my-stack { padding: 3px 8px 4px; }
   }
   @media (max-height: 680px) and (max-width: 640px) {
-    .poker-stage { --board-w: clamp(38px, 6dvh, 47px); --hole-w: clamp(46px, 12vw, 56px); }
+    .poker-stage { --board-w: clamp(42px, 6.4dvh, 52px); --hole-w: clamp(54px, 13.5vw, 64px); }
     .poker-table-zone { min-height: 122px; }
     .board-area { padding-top: 27px; padding-bottom: 4px; }
     .opponents { min-height: 34px; }

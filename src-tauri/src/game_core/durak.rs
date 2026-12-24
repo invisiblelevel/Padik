@@ -18,6 +18,9 @@ pub struct DurakPlayer {
     pub hand: Vec<Card>,
     pub finished: bool,
     pub lucky: bool,
+    /// Rank of the last card this player put on the table. Used to recognise
+    /// the yard "pagon": leaving the game with a six as the very last card.
+    pub last_played_rank: Option<u8>,
 }
 
 #[derive(Debug, Clone)]
@@ -42,6 +45,7 @@ pub struct DurakEngine {
     pub feed: Vec<FeedEntry>,
     pub feed_seq: u64,
     pub banter: Option<BanterLine>,
+    pub pagon_by: Vec<String>,
 }
 
 impl DurakEngine {
@@ -66,6 +70,7 @@ impl DurakEngine {
             feed: Vec::new(),
             feed_seq: 0,
             banter: None,
+            pagon_by: Vec::new(),
         }
     }
 
@@ -90,9 +95,10 @@ impl DurakEngine {
             name,
             is_bot,
             connected: true,
-            hand: Vec::new(),
-            finished: false,
-            lucky: false,
+                hand: Vec::new(),
+                finished: false,
+                lucky: false,
+                last_played_rank: None,
         });
         Ok(())
     }
@@ -151,6 +157,7 @@ impl DurakEngine {
         self.winner_ids.clear();
         self.loser_id = None;
         self.lucky_ids.clear();
+        self.pagon_by.clear();
         self.phase = "playing".to_string();
         self.feed_seq += 1;
 
@@ -158,6 +165,7 @@ impl DurakEngine {
             p.hand.clear();
             p.finished = false;
             p.lucky = false;
+            p.last_played_rank = None;
         }
 
         self.deal_round(0, None);
@@ -324,6 +332,7 @@ impl DurakEngine {
         for idx in indices {
             self.players[actor_idx].hand.remove(idx);
         }
+        self.players[actor_idx].last_played_rank = Some(batch_rank);
 
         let labels: Vec<String> = picked.iter().map(|(_, c)| c.label()).collect();
         for (_, card) in picked {
@@ -374,6 +383,7 @@ impl DurakEngine {
         }
 
         self.players[actor_idx].hand.remove(pos);
+        self.players[actor_idx].last_played_rank = Some(defender_card.rank);
         self.table_pairs[pair_index].defense = Some(defender_card.clone());
         let name = self.players[actor_idx].name.clone();
         self.push_feed(
@@ -444,6 +454,7 @@ impl DurakEngine {
         }
 
         self.players[actor_idx].hand.remove(pos);
+        self.players[actor_idx].last_played_rank = Some(card.rank);
         let transferred = card.label();
         self.table_pairs.push(TablePair {
             attack: card,
@@ -635,6 +646,13 @@ impl DurakEngine {
         self.players[idx].finished = true;
         let id = self.players[idx].id.clone();
         let name = self.players[idx].name.clone();
+        if self.players[idx].last_played_rank == Some(6) {
+            self.pagon_by.push(id.clone());
+            self.push_feed(
+                FeedKind::Info,
+                format!("{name} уходит на шестёрке — это пагон!"),
+            );
+        }
         if !self.winner_ids.contains(&id) {
             self.winner_ids.push(id);
         }
@@ -761,6 +779,7 @@ impl DurakEngine {
             revealed_hands: Vec::new(),
             lucky_ids,
             banter: self.banter.clone(),
+            pagon_by: self.pagon_by.clone(),
         }
     }
 }
@@ -1131,6 +1150,37 @@ mod tests {
             }
         }
     }
+
+    #[test]
+    fn finishing_on_a_six_hangs_a_pagon_on_the_fool() {
+        // p0 leads with their only card — a six. p1 takes, p0 goes out.
+        let mut e = DurakEngine::test_position(
+            vec![hand(&["6s"]), hand(&["8h", "9h"])],
+            vec![],
+            Suit::Hearts,
+            0,
+            1,
+        );
+        e.attack("p0", &["6s".to_string()]).unwrap();
+        e.take_cards("p1").unwrap();
+        assert_eq!(e.phase, "finished");
+        assert_eq!(e.loser_id.as_deref(), Some("p1"));
+        assert_eq!(e.pagon_by, vec!["p0".to_string()]);
+        assert_eq!(e.snapshot_for("p1").pagon_by, vec!["p0".to_string()]);
+
+        // Same line, but the last card is a seven — no pagon.
+        let mut e = DurakEngine::test_position(
+            vec![hand(&["7s"]), hand(&["8h", "9h"])],
+            vec![],
+            Suit::Hearts,
+            0,
+            1,
+        );
+        e.attack("p0", &["7s".to_string()]).unwrap();
+        e.take_cards("p1").unwrap();
+        assert_eq!(e.phase, "finished");
+        assert!(e.pagon_by.is_empty());
+    }
 }
 
 impl DurakEngine {
@@ -1153,6 +1203,7 @@ impl DurakEngine {
                 hand,
                 finished: false,
                 lucky: false,
+                last_played_rank: None,
             })
             .collect::<Vec<_>>();
         let mut e = Self::new(

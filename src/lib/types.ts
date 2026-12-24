@@ -123,6 +123,7 @@ export interface GameSnapshot {
   revealedHands: RevealedHand[];
   luckyIds: string[];
   banter: BanterLine | null;
+  pagonBy: string[];
 }
 
 export type ClientCommand =

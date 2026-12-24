@@ -64,6 +64,8 @@
   class:red
   class:joker={isJoker}
   class:back={faceDown}
+  class:suit-diamonds={!faceDown && !isJoker && card?.suit === 'diamonds'}
+  class:suit-clubs={!faceDown && !isJoker && card?.suit === 'clubs'}
   class:selected
   class:interactive
   class:disabled
@@ -232,8 +234,16 @@
   .playing-card.red .face {
     color: #b02f2a;
   }
+  /* Four-colour deck: diamonds are blue, clubs are green. At hand size this
+     makes the suit readable instantly, without squinting at pip silhouettes. */
+  .playing-card.suit-diamonds .face {
+    color: #1d5a9e;
+  }
   .playing-card:not(.red):not(.joker) .face {
-    color: #171b19;
+    color: #101f18;
+  }
+  .playing-card.suit-clubs .face {
+    color: #14684a;
   }
   .playing-card.joker .face {
     color: #9a5a17;
@@ -258,12 +268,12 @@
     text-align: center;
   }
   .corner b {
-    font-size: calc(var(--card-unit) * 0.245);
+    font-size: calc(var(--card-unit) * 0.27);
     font-weight: 700;
   }
   .corner i {
     font-style: normal;
-    font-size: calc(var(--card-unit) * 0.185);
+    font-size: calc(var(--card-unit) * 0.205);
     line-height: 1.05;
     letter-spacing: 0;
   }
@@ -277,7 +287,7 @@
 
   .pips {
     position: absolute;
-    inset: 14% 13% 13% 17%;
+    inset: 15% 10% 12% 15%;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
@@ -289,7 +299,7 @@
     display: grid;
     place-items: center;
     font-family: Georgia, 'Times New Roman', serif;
-    font-size: calc(var(--card-unit) * 0.22);
+    font-size: calc(var(--card-unit) * 0.255);
     line-height: 1;
   }
   .pip.flip {

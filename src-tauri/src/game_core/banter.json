@@ -32,6 +32,13 @@
     { "ru": "Нечего добавить. Гуляем дальше.", "en": "Nothing to add. Move along." },
     { "ru": "Чисто. Следующая раздача.", "en": "All clear. Next hand." }
   ],
+  "pagon": [
+    { "ru": "Всё, ушёл на шестёрке. ПАГОН тебе, дворовый! Это на всю жизнь.", "en": "Out on a six — that's a pagon on you! It stays for life." },
+    { "ru": "Шестёрка на прощание — поздравляю, ты ослушался двора. ПАГОН!", "en": "A six as my last card. Congratulations, you've been officially pagon'd." },
+    { "ru": "Кто уходит на шестёрке, тот вешает пагон. Носи с гордостью.", "en": "Last card six — a pagon is hung. Wear it with pride." },
+    { "ru": "Видел? Шестёрка — последняя. Теперь ты официально с пагоном.", "en": "You just got pagon'd. Even the babushkas at the entrance know." },
+    { "ru": "Пагон влеплен! Даже бабки у подъезда в курсе.", "en": "Six on the way out. Pagon delivered, no refunds." }
+  ],
   "trump_play": [
     { "ru": "Козырь в деле — не переживай.", "en": "The trump is in play — don't sweat it." },
     { "ru": "Вот тебе и козырь. Уважай.", "en": "Now that's a trump. Respect it." },

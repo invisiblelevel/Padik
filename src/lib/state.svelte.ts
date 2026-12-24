@@ -14,6 +14,7 @@ import { playSound, setSoundEnabled, type SoundName } from './sound';
 import type { BotDifficulty, ClientCommand, FeedEntry, GameMode, GameSnapshot, LanInfo, RoomConfig } from './types';
 import { detectLanguage, localizeError, type Lang, type LocaleMode } from './i18n';
 import { isTableName, randomTableName, type TableName, type TableTheme } from './tables';
+import { profile, type RewardSummary } from './profile.svelte';
 
 export type Screen = 'menu' | 'picker' | 'lobby' | 'table';
 export type SessionKind = 'offline' | 'lan_host' | 'lan_client' | null;
@@ -91,6 +92,8 @@ class AppState {
   settingsOpen = $state(false);
   aboutOpen = $state(false);
   aboutView = $state<'about' | 'support'>('about');
+  profileOpen = $state(false);
+  lastReward = $state<RewardSummary | null>(null);
   rulesOpen = $state(false);
   rulesTab = $state<RulesTab>('durak');
   toast = $state<ToastState | null>(null);
@@ -106,6 +109,7 @@ class AppState {
   private lastShownTable: TableName | null = null;
   private lastRoomId: string | null = null;
   private lastPhase: string | null = null;
+  private sawAllInGame = false;
 
   constructor() {
     let stored: StoredSettings = {};
@@ -213,6 +217,15 @@ class AppState {
     playSound('click');
   }
 
+  openProfile() {
+    this.profileOpen = true;
+    playSound('click');
+  }
+
+  closeProfile() {
+    this.profileOpen = false;
+  }
+
   setUiScale(value: number) {
     this.uiScale = clampNumber(value, 80, 140, 100);
     this.syncScales();
@@ -295,6 +308,7 @@ class AppState {
 
   applySnapshot(snap: GameSnapshot) {
     const isNewRoom = snap.roomId !== this.lastRoomId;
+    const previousPhase = this.lastPhase;
     const isRematch = !isNewRoom && this.lastPhase === 'finished' && snap.phase === 'playing';
     // In poker the host can rematch straight from the hand-over bar, so the
     // previous phase is "hand_over" rather than "finished". A rematch resets
@@ -302,13 +316,27 @@ class AppState {
     const isPokerRematch = !isNewRoom && this.lastPhase === 'hand_over' &&
       snap.phase === 'playing' && snap.mode === 'poker' &&
       snap.poker?.handNo === 1 && (this.snapshot?.poker?.handNo ?? 0) > 1;
-    if (isNewRoom || isRematch || isPokerRematch) this.pickTableForNewGame();
+    if (isNewRoom || isRematch || isPokerRematch) {
+      this.pickTableForNewGame();
+      this.lastReward = null;
+      this.sawAllInGame = false;
+    }
     this.lastRoomId = snap.roomId;
     this.lastPhase = snap.phase;
     this.snapshot = snap;
     this.selfId = snap.viewerId;
     this.screen = snap.phase === 'lobby' ? 'lobby' : 'table';
     if (this.kind === 'lan_client') this.busy = false;
+
+    if (snap.mode === 'poker') {
+      const me = snap.players.find((p) => p.id === snap.viewerId);
+      if (me?.allIn) this.sawAllInGame = true;
+    }
+    // Settle exactly on the transition into "finished": rematches reset the
+    // previous phase, so each completed game pays out once.
+    if (snap.phase === 'finished' && previousPhase !== 'finished') {
+      this.lastReward = profile.settleGame(snap, { sawAllIn: this.sawAllInGame });
+    }
 
     const maxId = snap.feed.reduce((max, entry) => Math.max(max, entry.id), 0);
     const fresh = snap.feed.filter((entry) => entry.id > this.lastFeedId);
@@ -511,6 +539,8 @@ class AppState {
     this.lastFeedId = 0;
     this.lastRoomId = null;
     this.lastPhase = null;
+    this.lastReward = null;
+    this.sawAllInGame = false;
   }
 
   async leaveSession() {

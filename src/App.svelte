@@ -9,6 +9,7 @@
   import RulesModal from './lib/components/RulesModal.svelte';
   import SettingsModal from './lib/components/SettingsModal.svelte';
   import AboutModal from './lib/components/AboutModal.svelte';
+  import ProfileModal from './lib/components/ProfileModal.svelte';
   import MusicPlayer from './lib/components/MusicPlayer.svelte';
   import ToastHost from './lib/components/ToastHost.svelte';
 
@@ -47,6 +48,7 @@
   <RulesModal />
   <SettingsModal />
   <AboutModal />
+  <ProfileModal />
   <MusicPlayer />
   <ToastHost />
 </main>

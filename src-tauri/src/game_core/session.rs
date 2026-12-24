@@ -536,6 +536,10 @@ impl LocalSession {
                 }
             }
         };
+        let pagon = matches!(
+            &self.engine,
+            GameEngine::Durak(e) if e.pagon_by.iter().any(|id| id == bot_id)
+        );
 
         let mut trigger: &'static str = ctx.trigger;
         let mut pool_key: &'static str = match trigger {
@@ -546,18 +550,25 @@ impl LocalSession {
             _ => "pass",
         };
         if let Some(key) = final_key {
-            trigger = "round_end";
-            pool_key = key;
+            if pagon {
+                trigger = "pagon";
+                pool_key = "pagon";
+            } else {
+                trigger = "round_end";
+                pool_key = key;
+            }
         } else {
             let state_cd = self
                 .banter_states
                 .get(bot_id)
                 .map(|s| s.cooldown_until)
                 .unwrap_or(0);
-            if action_seq < state_cd {
+            // Short cooldown; even inside it a bot may still blurt something
+            // out now and then, otherwise the table feels dead.
+            if action_seq < state_cd && !rng.gen_bool(0.22) {
                 return;
             }
-            if ctx.used_trump && matches!(trigger, "attack" | "defend") && rng.gen_bool(0.32) {
+            if ctx.used_trump && matches!(trigger, "attack" | "defend") && rng.gen_bool(0.45) {
                 trigger = "trump_play";
                 pool_key = "trump_play";
             } else if let GameEngine::Durak(e) = &self.engine {
@@ -567,7 +578,7 @@ impl LocalSession {
                     .find(|p| p.id == bot_id)
                     .map(|p| !p.finished && (1..=2).contains(&p.hand.len()))
                     .unwrap_or(false);
-                if low && trigger != "pass" && rng.gen_bool(0.45) {
+                if low && trigger != "pass" && rng.gen_bool(0.6) {
                     trigger = "low_cards";
                     pool_key = "low_cards";
                 }
@@ -575,14 +586,13 @@ impl LocalSession {
         }
 
         let probability = if final_key.is_some() {
-            0.96
+            if pagon { 1.0 } else { 0.98 }
         } else {
             match pool_key {
-                "transfer" | "take" => 0.84,
-                "trump_play" => 0.68,
-                "low_cards" => 0.62,
-                "pass" => 0.34,
-                _ => 0.25,
+                "transfer" | "take" => 0.92,
+                "trump_play" | "low_cards" => 0.8,
+                "pass" => 0.62,
+                _ => 0.58,
             }
         };
         if !rng.gen_bool(probability) {
@@ -609,7 +619,7 @@ impl LocalSession {
             state.recent.pop_front();
         }
         if final_key.is_none() {
-            state.cooldown_until = action_seq + rng.gen_range(3..=6);
+            state.cooldown_until = action_seq + rng.gen_range(1..=3);
         }
 
         let variant = &variants[idx];
@@ -840,7 +850,7 @@ mod tests {
     fn banter_pool_has_bilingual_lines_for_every_trigger() {
         let pool = banter_pool();
         for key in [
-            "attack", "defend", "transfer", "take", "pass", "trump_play", "low_cards",
+            "attack", "defend", "transfer", "take", "pass", "pagon", "trump_play", "low_cards",
             "round_end_finished", "round_end_fool",
         ] {
             let variants = pool.get(key).unwrap_or_else(|| panic!("missing banter pool: {key}"));
