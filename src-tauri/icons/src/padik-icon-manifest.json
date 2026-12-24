@@ -1,0 +1,7 @@
+{
+  "default": "padik-icon-1024.png",
+  "bg_color": "#0b1c15",
+  "android_bg": "padik-android-background-432.png",
+  "android_fg": "padik-android-foreground-432.png",
+  "android_fg_scale": 100
+}

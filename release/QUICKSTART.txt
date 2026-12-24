@@ -1,0 +1,82 @@
+ПАДИК · PADIK — 1.0A
+======================
+
+RU
+──
+Что это: подкидной дурак и техасский холдем на подъездном столе. Играй с ботами или собирай своих по Wi‑Fi. Аккаунты, реклама и обязательный интернет не нужны.
+
+Запуск
+• Windows: Padik-1.0A-Windows-Setup.exe — установщик; Padik-1.0A-Windows-Portable.exe — без установки.
+• Android: Padik-1.0A-Android-arm64.apk (arm64, Android 7.0+ / minSdk 24). APK подписан. В этом окружении Android-сборка не запускалась на эмуляторе/устройстве (нет аппаратной виртуализации); проверены подпись и упаковка.
+• SHA256SUMS.txt — контрольные суммы файлов.
+
+Как играть в Дурака
+• Клик/тап по карте в руке или перетаскивание её на стол — сразу атака.
+• Подсвеченные карты того же достоинства докидываются одиночным кликом.
+• Отбой: перетащи карту на атаку или кликни карту, затем атаку. Если карта бьёт ровно одну открытую атаку — кроет с одного клика.
+• Перевод: до начала отбоя перетащи/кликни карту того же достоинства на открытую атаку (в переводном режиме).
+• В игре только две кнопки хода: «БИТО» у атакующего (когда всё покрыто) и «ЗАБРАТЬ» у защищающегося. Невалидная карта остаётся в руке и вздрагивает.
+
+Покер
+• Фолд / Чек / Колл / Рейз — внизу. Рейз открывает ползунок и быстрые кнопки. Безлимитный холдем, стек 1 000, блайнды 10/20 растут каждые 8 раздач.
+
+Меню и настройки
+• Сверху справа: музыка меню, настройки, «Об игре».
+• «Об игре» — краткое описание, разработчик INV.LVL, правила и кнопка «Поддержать проект».
+• В настройках: язык (Авто / English / Русский), стол (Случайный / Подоконник / Ступеньки / Пол), масштаб интерфейса 80–140%, масштаб карт 80–150%, трёп ботов, музыка меню и её громкость, звуки.
+• Новый случайный стол не повторяет предыдущий. Ручной выбор применяется сразу.
+
+Музыка
+• В стартовом меню играет «Night Window» — mossycairn85 (2:42), зациклено с плавным появлением/затуханием. На других экранах музыка ставится на паузу.
+• Если платформа блокирует автозапуск, музыка стартует с первого клика или клавиши. Отключается той же иконкой музыки или в настройках.
+
+Поддержать проект (необязательно)
+• «Об игре» → «Поддержать проект».
+• BTC: bc1q2ka70s4vtmrskandqj8l4d6n3kdxyxa7kf3wf7
+• USDT TRC-20: TUjY9p6oxKmeCQwNZwMfHqHdXuabaHpgT7
+• Только BTC и USDT в сети TRC-20. Спасибо! — INV.LVL
+
+Сеть
+• Хозяин: «По сети» → «Создать стол». Гости: «По сети» → «Подключиться» и вводят адрес вида 192.168.1.25:47321.
+• Один Wi‑Fi или точка доступа на всех. Bluetooth не используется. Переподключение — автоматическое.
+
+EN
+──
+What it is: podkidnoy Durak and Texas Hold’em at a stairwell table. Play bots or gather your people over Wi‑Fi. No accounts, no ads, no mandatory internet.
+
+Run
+• Windows: Padik-1.0A-Windows-Setup.exe — installer; Padik-1.0A-Windows-Portable.exe — no installation.
+• Android: Padik-1.0A-Android-arm64.apk (arm64, Android 7.0+ / minSdk 24), signed. In this environment the Android build was not launched on an emulator/device (no hardware virtualisation); signature and packaging were verified.
+• SHA256SUMS.txt — checksums for the release files.
+
+Durak controls
+• Click/tap a hand card or drag it onto the table — it attacks immediately.
+• Softly highlighted cards of the same rank can be tossed with one click each.
+• Defend: drag a card onto an attack, or click a card and then the attack. If a card beats exactly one open attack, one click covers it.
+• Pass on: before any card is covered, drag/click a card of the same rank onto an open attack (in transferable Durak).
+• Only two move buttons exist: DONE for the attacker (once all attacks are covered) and TAKE for the defender. An invalid card stays in hand and shakes.
+
+Poker
+• Fold / Check / Call / Raise at the bottom. Raise opens a slider with quick buttons. No-limit Hold’em, 1,000 starting stack, blinds 10/20 rising every 8 hands.
+
+Menu and settings
+• Top right: menu music, settings, About.
+• About: short description, developer INV.LVL, rules and “Support the project”.
+• Settings: language (Auto / English / Русский), table (Random / Windowsill / Stairs / Floor), interface scale 80–140%, card scale 80–150%, bot banter, menu music and volume, sounds.
+• A new random table never repeats the previous one. A manual choice applies immediately.
+
+Music
+• “Night Window” by mossycairn85 (2:42) loops in the start menu with a smooth fade in/out. It pauses on every other screen.
+• If the platform blocks autoplay, music starts on the first click or key. Turn it off with the same music icon or in settings.
+
+Support the project (optional)
+• About → Support the project.
+• BTC: bc1q2ka70s4vtmrskandqj8l4d6n3kdxyxa7kf3wf7
+• USDT TRC-20: TUjY9p6oxKmeCQwNZwMfHqHdXuabaHpgT7
+• Only BTC and USDT on the TRC-20 network. Thank you! — INV.LVL
+
+Network
+• Host: “Play by network” → “Host a table”. Guests: “Play by network” → “Join a table” and enter an address like 192.168.1.25:47321.
+• Everyone on one Wi‑Fi or hotspot. Bluetooth is not used. Reconnection is automatic.
+
+Full documentation: README.md (English → Русский).

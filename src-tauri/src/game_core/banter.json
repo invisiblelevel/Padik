@@ -1,0 +1,58 @@
+{
+  "attack": [
+    { "ru": "Стартуем, {target}. Держи карту.", "en": "Here we go, {target}. Catch." },
+    { "ru": "Смотри, как дворовые ходят, {target}.", "en": "Watch how the yard plays, {target}." },
+    { "ru": "С этой зайдём — не заскучай, {target}.", "en": "Opening with this one — stay sharp, {target}." },
+    { "ru": "Твоя очередь думать, {target}.", "en": "Your turn to think, {target}." },
+    { "ru": "Не люблю долго ждать. Получай.", "en": "I don't like waiting. There you go." }
+  ],
+  "defend": [
+    { "ru": "А вот так? Не ждал, {target}?", "en": "How about that, {target}?" },
+    { "ru": "Кроем. У меня ещё есть чем, {target}.", "en": "Covered. I've still got more, {target}." },
+    { "ru": "Мимо, {target}. Ещё заходи.", "en": "Not today, {target}. Try again." },
+    { "ru": "Спокойно, {target}, не всё так просто.", "en": "Easy, {target}. It's not that simple." },
+    { "ru": "Этот заход я так просто не отдам.", "en": "I'm not giving up this round that easy." }
+  ],
+  "transfer": [
+    { "ru": "Переводим на {target}. Пусть теперь голова болит.", "en": "Passing it on to {target}. Let them worry now." },
+    { "ru": "Эстафета, {target}! Держи ход.", "en": "Relay time, {target}! Your move." },
+    { "ru": "Не мне, а тебе, {target}. Расписывайся.", "en": "Not me — you, {target}. Sign for it." },
+    { "ru": "Смотри, как ход гуляет. Теперь твой, {target}.", "en": "Watch the turn travel. It's yours now, {target}." }
+  ],
+  "take": [
+    { "ru": "Ладно, забираю. Потом посчитаемся, {target}.", "en": "Fine, I'll take them. We'll settle up later, {target}." },
+    { "ru": "Давай сюда, {target}. Пригодится.", "en": "Hand them over, {target}. I can use those." },
+    { "ru": "Пусть будут у меня. Спасибо за подгон, {target}.", "en": "I'll keep these. Thanks for the gift, {target}." },
+    { "ru": "Забираю банду. Не переживай, {target}.", "en": "I'll take the lot. Don't worry, {target}." }
+  ],
+  "pass": [
+    { "ru": "Бито! Следующий.", "en": "Done! Next." },
+    { "ru": "Всё, завязываем этот заход.", "en": "That's it, closing this round." },
+    { "ru": "Хватит с меня. Пас.", "en": "That's enough for me. Pass." },
+    { "ru": "Нечего добавить. Гуляем дальше.", "en": "Nothing to add. Move along." },
+    { "ru": "Чисто. Следующая раздача.", "en": "All clear. Next hand." }
+  ],
+  "trump_play": [
+    { "ru": "Козырь в деле — не переживай.", "en": "The trump is in play — don't sweat it." },
+    { "ru": "Вот тебе и козырь. Уважай.", "en": "Now that's a trump. Respect it." },
+    { "ru": "Козыри не бесконечные, но этот — мой.", "en": "Trumps don't last forever, but this one's mine." }
+  ],
+  "low_cards": [
+    { "ru": "У меня осталось пару карт. Считай, ты уже в дураках.", "en": "I'm down to a couple of cards. You're in trouble." },
+    { "ru": "Почти вышел. Чувствуешь, как холодает?", "en": "Almost out. Feeling the chill yet?" },
+    { "ru": "Последние карты на руках. Сейчас будет весело.", "en": "Last cards in hand. It's about to get fun." },
+    { "ru": "Ещё пара заходов — и я свободен.", "en": "A couple more throws and I'm free." }
+  ],
+  "round_end_finished": [
+    { "ru": "Я вышел. Удачи, остальные!", "en": "I'm out. Good luck, everyone else!" },
+    { "ru": "Всё, я в дамках. Догоняйте.", "en": "That's me in the clear. Catch up." },
+    { "ru": "Красиво вышло. Пойду покурю.", "en": "Clean exit. I'm off for a smoke." },
+    { "ru": "Ноль карт — полный порядок.", "en": "Zero cards — all clear." }
+  ],
+  "round_end_fool": [
+    { "ru": "Ну и ладно. Я дурак, зато не жадный.", "en": "Fine by me. I'm the fool, but not a greedy one." },
+    { "ru": "Остался с картами. Бывает, что уж там.", "en": "Left holding the cards. Happens." },
+    { "ru": "В этот раз карты не зашли. В следующий отыграюсь.", "en": "Cards didn't fall my way. I'll get them next time." },
+    { "ru": "Смеётесь? Смейтесь. Я ещё вернусь.", "en": "Laugh it up. I'll be back." }
+  ]
+}

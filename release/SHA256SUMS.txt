@@ -1,0 +1,4 @@
+667e9965defb198835a9e49a2299d3cf273419eb1736f7b56f72eab546ba706a  Padik-1.0A-Windows-Setup.exe
+c7768dcb42ba90d35f733890cc4414a800647f868ed8440ce2211325c121a441  Padik-1.0A-Windows-Portable.exe
+201f35c015742dd5e2dded7654cc4366b7211820047c0aaca806807a7ff2b47d  Padik-1.0A-Android-arm64.apk
+e78ccea0e8a10ddca5f70c0216aae90c1d5f668fb5cd31e6c6ae20befb6db32f  QUICKSTART.txt

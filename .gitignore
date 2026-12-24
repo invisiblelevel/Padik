@@ -1,0 +1,28 @@
+# build output / dependencies
+node_modules/
+dist/
+artifacts/
+src-tauri/target/
+src-tauri/gen/android/.gradle/
+src-tauri/gen/android/app/build/
+src-tauri/gen/android/build/
+src-tauri/gen/android/buildSrc/build/
+src-tauri/gen/android/buildSrc/.gradle/
+src-tauri/gen/android/.kotlin/
+src-tauri/gen/android/local.properties
+src-tauri/gen/android/app/release/
+*.iml
+.idea/
+.vscode/
+*.log
+
+# signing material stays on the build machine only
+src-tauri/gen/android/keystore/
+src-tauri/gen/android/app/*.jks
+src-tauri/gen/android/app/*.keystore
+
+# temporary screenshot/editor files
+*.tmp
+*.tmpdir/
+.DS_Store
+Thumbs.db
