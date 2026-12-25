@@ -1,4 +1,4 @@
-ПАДИК · PADIK — 1.0A
+ПАДИК · PADIK — 1.0.1A
 ======================
 
 RU
@@ -6,8 +6,8 @@ RU
 Что это: подкидной дурак и техасский холдем на подъездном столе. Играй с ботами или собирай своих по Wi‑Fi. Аккаунты, реклама и обязательный интернет не нужны.
 
 Запуск
-• Windows: Padik-1.0A-Windows-Setup.exe — установщик; Padik-1.0A-Windows-Portable.exe — без установки.
-• Android: Padik-1.0A-Android-arm64.apk (arm64, Android 7.0+ / minSdk 24). APK подписан. В этом окружении Android-сборка не запускалась на эмуляторе/устройстве (нет аппаратной виртуализации); проверены подпись и упаковка.
+• Windows: Padik-1.0.1A-Windows-Setup.exe — установщик; Padik-1.0.1A-Windows-Portable.exe — без установки.
+• Android: Padik-1.0.1A-Android-arm64.apk (arm64, Android 7.0+ / minSdk 24). APK подписан. В этом окружении Android-сборка не запускалась на эмуляторе/устройстве (нет аппаратной виртуализации); проверены подпись и упаковка.
 • SHA256SUMS.txt — контрольные суммы файлов.
 
 Как играть в Дурака
@@ -23,6 +23,13 @@ RU
 Пагон
 • Если последняя карта, которой ты вышел из Дурака, — шестёрка, ты вешаешь пагон на оставшегося в дураках. В результате появится красная печать «6 · ПАГОН», боты прокомментируют, а победитель получит бонус и прогресс к ачивкам.
 
+Лимит подкидывания
+• В одном коне можно отбить не больше шести атак (первый заход — до пяти). Лимит считается по числу карт защитника в начале коня, а не по остатку после каждого отбоя. Если лимит исчерпан, остаётся только «Бито».
+
+Пасьянс «Паук»
+• В выборе игры на вкладке «С ботами» есть отдельная кнопка «Пасьянс "Паук"». Это одиночная игра на 104 картах: 10 столбцов, 50 карт в колоде, сложность 1/2/4 масти. Играется на тех же подъездных фото-столах и в том же стиле Падика.
+• Кликни открытую карту или готовую последовательность одной масти, затем подходящий столбец. «Сдать» (или клик по колоде) добавляет по карте в каждый столбец, но не при пустом столбце. «Отменить» возвращает предыдущий ход.
+
 Статистика, рубли и ачивки
 • В главном меню — «Статистика»: дворовые рубли (игровые, не выводятся), игры, победы/поражения, серия, пагоны и 12 ачивок с иконками и прогрессом.
 • За победу платят 120 ₽ в Дураке / 150 ₽ в холдеме, +80 ₽ за каждого «Мастера» за столом, +60 ₽ за победу с пагоном и небольшой бонус за серию. Ачивки дают дополнительные рубли.
@@ -31,7 +38,9 @@ RU
 Меню и настройки
 • Сверху справа: музыка меню, настройки, «Об игре».
 • «Об игре» — краткое описание, разработчик INV.LVL, правила и кнопка «Поддержать проект».
-• В настройках: язык (Авто / English / Русский), стол (Случайный / Подоконник / Ступеньки / Пол), масштаб интерфейса 80–140%, масштаб карт 80–150%, трёп ботов, музыка меню и её громкость, звуки.
+• В настройках: язык (Авто / English / Русский), стол (Случайный / Подоконник / Ступеньки / Пол / Зелёное сукно), масштаб интерфейса 80–140%, масштаб карт 80–150%, трёп ботов, музыка меню и её громкость, звуки.
+• Зелёное сукно — только ручной выбор для любой игры (Дурак, покер, «Паук»). «Случайный» выбирает исключительно из трёх фото-столов и зелёное сукно никогда не берёт.
+• Трёп ботов — жёсткий дворовый базар с жаргоном и матерком; полностью отключается переключателем «Трёп ботов».
 • Новый случайный стол не повторяет предыдущий. Ручной выбор применяется сразу.
 
 Музыка
@@ -53,8 +62,8 @@ EN
 What it is: podkidnoy Durak and Texas Hold’em at a stairwell table. Play bots or gather your people over Wi‑Fi. No accounts, no ads, no mandatory internet.
 
 Run
-• Windows: Padik-1.0A-Windows-Setup.exe — installer; Padik-1.0A-Windows-Portable.exe — no installation.
-• Android: Padik-1.0A-Android-arm64.apk (arm64, Android 7.0+ / minSdk 24), signed. In this environment the Android build was not launched on an emulator/device (no hardware virtualisation); signature and packaging were verified.
+• Windows: Padik-1.0.1A-Windows-Setup.exe — installer; Padik-1.0.1A-Windows-Portable.exe — no installation.
+• Android: Padik-1.0.1A-Android-arm64.apk (arm64, Android 7.0+ / minSdk 24), signed. In this environment the Android build was not launched on an emulator/device (no hardware virtualisation); signature and packaging were verified.
 • SHA256SUMS.txt — checksums for the release files.
 
 Durak controls
@@ -70,6 +79,13 @@ Poker
 Pagon
 • If the last card that takes you out of Durak is a six, you hang a pagon on whoever is left as the fool. The result gets a red “6 · PAGON” stamp, bots comment, and the winner earns a bonus plus progress towards achievements.
 
+Durak toss limit
+• A bout allows at most six attacks (the opening row up to five), counted from the defender’s hand at the start of the bout, not from their shrinking hand after each cover. Once the limit is reached, only “Done” remains.
+
+Spider Solitaire
+• The offline picker has a separate “Spider Solitaire” button. It is single-player on 104 cards: 10 columns, 50 cards in stock, 1/2/4-suit difficulty. It uses the same yard photo tables and Padik style as the other games.
+• Click a face-up card or ready same-suit run, then a valid column. “Deal” (or clicking the stock) adds one card to each column, but not while a column is empty. “Undo” returns the previous move.
+
 Statistics, yard rubles and achievements
 • “Statistics” in the main menu: yard rubles (in-game only, no cash-out), games, wins/losses, streak, pagons and 12 achievements with custom icons and progress.
 • A win pays 120 ₽ in Durak / 150 ₽ in Hold’em, +80 ₽ per Master at the table, +60 ₽ for a pagon win and a small streak bonus. Achievements add extra rubles.
@@ -78,7 +94,9 @@ Statistics, yard rubles and achievements
 Menu and settings
 • Top right: menu music, settings, About.
 • About: short description, developer INV.LVL, rules and “Support the project”.
-• Settings: language (Auto / English / Русский), table (Random / Windowsill / Stairs / Floor), interface scale 80–140%, card scale 80–150%, bot banter, menu music and volume, sounds.
+• Settings: language (Auto / English / Русский), table (Random / Windowsill / Stairs / Floor / Green baize), interface scale 80–140%, card scale 80–150%, bot banter, menu music and volume, sounds.
+• Green baize is a manual-only choice available to every game (Durak, Poker, Spider Solitaire). “Random” samples only the three photo tables and never selects green.
+• Bot banter is deliberately crude yard talk with slang and mild profanity; turn it off completely with the “Bot banter” switch.
 • A new random table never repeats the previous one. A manual choice applies immediately.
 
 Music

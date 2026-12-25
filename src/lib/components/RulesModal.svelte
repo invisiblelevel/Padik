@@ -4,7 +4,7 @@
   import { playSound } from '../sound';
 
   const ru = {
-    kicker: 'Шпаргалка', title: 'Правила подъезда', close: 'Закрыть правила', tabsAria: 'Разделы правил', done: 'Понятно', version: 'Падик · версия 1.0A',
+    kicker: 'Шпаргалка', title: 'Правила подъезда', close: 'Закрыть правила', tabsAria: 'Разделы правил', done: 'Понятно', version: 'Падик · версия 1.0.1A',
     tabs: { durak: 'Дурак', poker: 'Холдем', luck: 'Фарт', network: 'Сеть' },
     durak: {
       leadTitle: 'Дурак подкидной', lead: 'Цель — выйти из игры, сбросив все карты. Кто остался с картами последним, тот и дурак.',
@@ -13,7 +13,7 @@
         ['02', 'Живой бросок', 'Клик по карте в руке или перетаскивание на стол сразу отправляет её в атаку. Подходящие для подкидывания карты мягко подсвечиваются — докидывай их по одной.'],
         ['03', 'Отбой', 'Перетащи карту из руки на атаку или кликни по своей карте, затем по атаке. Если карта бьёт ровно одну открытую атаку, одиночный клик кроет её сразу.'],
         ['04', 'Перевод', 'Если переводной включён, перетащи карту того же достоинства на атаку до начала отбоя — или выбери её и кликни по атаке. Ход уйдёт следующему игроку.'],
-        ['05', 'Только «Бито» и «Забрать»', 'Когда все карты покрыты, у атакующего появляется «Бито», у защищающегося — «Забрать». Других кнопок хода в игре нет: управляют карты.'],
+        ['05', 'Только «Бито» и «Забрать»', 'Когда все карты покрыты, у атакующего появляется «Бито», у защищающегося — «Забрать». Других кнопок хода в игре нет: управляют карты. В одном коне — не больше шести атак (первый заход — до пяти), лимит считается по картам защитника в начале коня.'],
         ['06', 'Фарт-Джокер', 'С шансом фарта игрок получает в руку Джокера. Он бьёт любую карту, а обычной картой его не покрыть. Подкинуть Джокера можно только к Джокеру.'],
         ['07', 'Пагон', 'Уйти из игры с шестёркой на руках — значит повесить пагон. Позорный ярлык достаётся оставшемуся в дураках, боты обязательно прокомментируют, а ачивка «Пагонщик» ждёт самых упорных.'],
       ],
@@ -63,7 +63,7 @@
     },
   };
   const en = {
-    kicker: 'Cheat sheet', title: 'Padik house rules', close: 'Close rules', tabsAria: 'Rule sections', done: 'Got it', version: 'Padik · version 1.0A',
+    kicker: 'Cheat sheet', title: 'Padik house rules', close: 'Close rules', tabsAria: 'Rule sections', done: 'Got it', version: 'Padik · version 1.0.1A',
     tabs: { durak: 'Durak', poker: 'Hold’em', luck: 'Luck', network: 'Network' },
     durak: {
       leadTitle: 'Podkidnoy Durak', lead: 'Get rid of every card first. Whoever is left holding cards last is the fool.',
@@ -72,7 +72,7 @@
         ['02', 'Live throw', 'Click a card in your hand or drag it onto the table to attack at once. Cards that fit the toss are softly highlighted — toss them one by one.'],
         ['03', 'Defending', 'Drag a card from your hand onto an attack, or click your card and then click the attack. If a card beats exactly one open attack, a single click covers it right away.'],
         ['04', 'Passing on', 'If passing is enabled, drag a card of the same rank onto an attack before any card is covered — or select it and click the attack. The turn moves to the next player.'],
-        ['05', 'Only “Done” and “Take”', 'Once every attack is covered, the attacker sees “Done” and the defender sees “Take”. There are no other move buttons: the cards do the work.'],
+        ['05', 'Only “Done” and “Take”', 'Once every attack is covered, the attacker sees “Done” and the defender sees “Take”. There are no other move buttons: the cards do the work. A bout has at most six attacks (the opening up to five), counted from the defender’s hand at the start of the bout.'],
         ['06', 'Lucky Joker', 'With a roll of luck a player gets a Joker in hand. It beats any card and no ordinary card beats it. A Joker can only be tossed onto another Joker.'],
         ['07', 'Pagon', 'Leaving the game with a six as your very last card means hanging a pagon. The shameful badge goes to whoever is left as the fool; bots will definitely comment, and the “Pagon Slinger” achievement awaits the persistent.'],
       ],

@@ -16,7 +16,7 @@ import { detectLanguage, localizeError, type Lang, type LocaleMode } from './i18
 import { isTableName, randomTableName, type TableName, type TableTheme } from './tables';
 import { profile, type RewardSummary } from './profile.svelte';
 
-export type Screen = 'menu' | 'picker' | 'lobby' | 'table';
+export type Screen = 'menu' | 'picker' | 'lobby' | 'table' | 'solitaire';
 export type SessionKind = 'offline' | 'lan_host' | 'lan_client' | null;
 export type NetTab = 'bots' | 'host' | 'join';
 export type ConnectionStatus = 'online' | 'reconnecting' | 'offline';
@@ -384,6 +384,12 @@ class AppState {
     if (mode) this.pickerMode = mode;
     this.netTab = tab;
     this.screen = 'picker';
+    playSound('click');
+  }
+
+  openSolitaire() {
+    this.pickTableForNewGame();
+    this.screen = 'solitaire';
     playSound('click');
   }
 

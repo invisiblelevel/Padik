@@ -30,6 +30,7 @@
     hintAttackTable: 'Кликни карту — она сразу ляжет на стол. Или тащи вверх.',
     hintToss: 'Подкинь ещё карту того же достоинства — или жми «Бито».',
     hintOnlyBito: 'Добавлять нечего — жми «Бито».',
+    hintLimit: 'Лимит коня исчерпан — больше не подкинуть. Жми «Бито».',
     hintDefend: 'Тащи карту на атаку или кликни по ней, чтобы выбрать.',
     hintCover: 'Кликни по атаке, которую кроешь. Или тащи карту на неё.',
     hintTransfer: 'Кликни по атаке, чтобы перевести ход, или тащи карту на стол.',
@@ -66,6 +67,7 @@
     hintAttackTable: 'Click a card and it lands on the table. Or drag it up.',
     hintToss: 'Toss another card of the same rank — or hit “Done”.',
     hintOnlyBito: 'Nothing to add — hit “Done”.',
+    hintLimit: 'Bout limit reached — nothing more to toss. Hit “Done”.',
     hintDefend: 'Drag a card onto an attack, or click a card to select it.',
     hintCover: 'Click the attack you want to cover. Or drag your card onto it.',
     hintTransfer: 'Click an attack to pass the turn on, or drag your card onto it.',
@@ -186,11 +188,9 @@
     }
     return ranks;
   });
-  const slotsLeft = $derived.by(() => {
-    const defCards = defender?.cardCount ?? 0;
-    if (tableEmpty) return Math.min(defCards, 5);
-    return Math.max(0, Math.min(defCards, 6) - snap.tablePairs.length);
-  });
+  // The limit is calculated by the Rust engine from the defender's hand at
+  // the start of the bout (and the six-attack cap), not their shrinking hand.
+  const slotsLeft = $derived(snap.maxAttackSlots ?? 0);
 
   const legalAttackIds = $derived.by(() => {
     const ids = new Set<string>();
@@ -276,6 +276,7 @@
     }
     if (tableEmpty) return S.hintAttackEmpty;
     if (legalAttackIds.size > 0) return S.hintToss;
+    if (slotsLeft <= 0) return S.hintLimit;
     return S.hintOnlyBito;
   });
 
@@ -810,7 +811,7 @@
     display: flex;
     flex-direction: column;
     gap: 7px;
-    padding: 54px calc(16px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(16px + var(--safe-left));
+    padding: calc(54px + var(--safe-top)) calc(16px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(16px + var(--safe-left));
   }
 
   .opponents { position: relative; z-index: 45; flex: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; min-height: 46px; padding: 1px 2px 2px; }
@@ -996,7 +997,7 @@
     .opp-name { font-size: 11px; }
   }
   @media (max-width: 640px) {
-    .durak-stage { --pair-w: clamp(49px, 6.9dvh, 60px); --deck-w: clamp(36px, 5.1dvh, 45px); --hand-w: clamp(56px, 14.8vw, 70px); gap: 4px; padding: 48px calc(7px + var(--safe-right)) calc(4px + var(--safe-bottom)) calc(7px + var(--safe-left)); }
+    .durak-stage { --pair-w: clamp(49px, 6.9dvh, 60px); --deck-w: clamp(36px, 5.1dvh, 45px); --hand-w: clamp(56px, 14.8vw, 70px); gap: 4px; padding: calc(48px + var(--safe-top)) calc(7px + var(--safe-right)) calc(4px + var(--safe-bottom)) calc(7px + var(--safe-left)); }
     .opponents { gap: 4px; min-height: 38px; padding: 0 1px 1px; }
     .opponent { min-height: 35px; padding: 3px 7px 3px 3px; gap: 4px; }
     .opp-avatar { width: 26px; height: 26px; font-size: 8px; }
@@ -1042,7 +1043,7 @@
     .result-primary { min-height: 50px; margin-top: 17px; }
   }
   @media (max-height: 650px) and (min-width: 641px) {
-    .durak-stage { --pair-w: clamp(46px, 7vh, 60px); --deck-w: clamp(40px, 5.9vh, 50px); --hand-w: clamp(58px, 13vh, 76px); gap: 2px; padding-top: 46px; padding-bottom: 3px; }
+    .durak-stage { --pair-w: clamp(46px, 7vh, 60px); --deck-w: clamp(40px, 5.9vh, 50px); --hand-w: clamp(58px, 13vh, 76px); gap: 2px; padding-top: calc(46px + var(--safe-top)); padding-bottom: 3px; }
     .opponent { min-height: 35px; padding: 3px 8px 3px 3px; }
     .opp-avatar { width: 27px; height: 27px; font-size: 8.5px; }
     .opp-name { font-size: 11px; }
@@ -1059,7 +1060,7 @@
     .hand { padding-top: calc(16px + var(--hand-w) * var(--ck) * 0.15); min-height: calc(var(--hand-w) * var(--ck) * 1.42 + 20px); }
   }
   @media (max-height: 680px) and (max-width: 640px) {
-    .durak-stage { --hand-w: clamp(50px, 13vw, 62px); --pair-w: clamp(43px, 6dvh, 50px); --deck-w: clamp(33px, 4.8dvh, 40px); padding-top: 45px; }
+    .durak-stage { --hand-w: clamp(50px, 13vw, 62px); --pair-w: clamp(43px, 6dvh, 50px); --deck-w: clamp(33px, 4.8dvh, 40px); padding-top: calc(45px + var(--safe-top)); }
     .deck-t { --deck-w: clamp(33px, 4.8dvh, 40px); }
     .opponents { min-height: 34px; }
     .table-zone { min-height: 118px; }

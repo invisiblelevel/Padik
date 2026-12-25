@@ -46,6 +46,10 @@ pub struct DurakEngine {
     pub feed_seq: u64,
     pub banter: Option<BanterLine>,
     pub pagon_by: Vec<String>,
+    /// Cards held by the current defender at the start of this bout. The
+    /// number of attacks in a bout is capped by this value (and by six),
+    /// not by the defender's ever-shrinking hand after each cover.
+    pub bout_defender_cards: usize,
 }
 
 impl DurakEngine {
@@ -71,6 +75,7 @@ impl DurakEngine {
             feed_seq: 0,
             banter: None,
             pagon_by: Vec::new(),
+            bout_defender_cards: 0,
         }
     }
 
@@ -158,6 +163,7 @@ impl DurakEngine {
         self.loser_id = None;
         self.lucky_ids.clear();
         self.pagon_by.clear();
+        self.bout_defender_cards = 0;
         self.phase = "playing".to_string();
         self.feed_seq += 1;
 
@@ -258,13 +264,16 @@ impl DurakEngine {
     }
 
     pub fn max_attack_slots(&self) -> usize {
-        let def_hand = self
-            .players
-            .get(self.defender_idx)
-            .map(|p| p.hand.len())
-            .unwrap_or(0);
-        let cap = if self.table_pairs.is_empty() { 5 } else { 6 };
-        def_hand.min(cap)
+        let Some(defender) = self.players.get(self.defender_idx) else {
+            return 0;
+        };
+        if self.table_pairs.is_empty() {
+            // Opening attack: up to five cards at once, never more than the
+            // defender can answer.
+            defender.hand.len().min(5)
+        } else {
+            self.bout_defender_cards.min(6)
+        }
     }
 
     pub fn current_actor_id(&self) -> Option<String> {
@@ -327,6 +336,9 @@ impl DurakEngine {
         }
 
         let was_empty = self.table_pairs.is_empty();
+        if was_empty {
+            self.bout_defender_cards = self.players[self.defender_idx].hand.len();
+        }
         let mut indices: Vec<usize> = picked.iter().map(|(pos, _)| *pos).collect();
         indices.sort_unstable_by(|a, b| b.cmp(a));
         for idx in indices {
@@ -464,6 +476,9 @@ impl DurakEngine {
         let old_def = self.defender_idx;
         self.attacker_idx = old_def;
         self.defender_idx = next_def;
+        // Passing on hands the defence to a new player: their opening hand
+        // size sets the cap for the rest of this bout.
+        self.bout_defender_cards = self.players[next_def].hand.len();
         self.turn_idx = next_def;
         self.passed_ids.clear();
         let name = self.players[old_def].name.clone();
@@ -544,6 +559,7 @@ impl DurakEngine {
         let name = self.players[actor_idx].name.clone();
         self.push_feed(FeedKind::Action, format!("{name} забирает {taken} карт"));
         self.passed_ids.clear();
+        self.bout_defender_cards = 0;
 
         // Attackers refill first; the defender keeps the cards they took.
         self.deal_round(self.attacker_idx, Some(self.defender_idx));
@@ -563,6 +579,7 @@ impl DurakEngine {
         let old_def = self.defender_idx;
         self.table_pairs.clear();
         self.passed_ids.clear();
+        self.bout_defender_cards = 0;
         self.deal_round(self.attacker_idx, None);
         self.push_feed(FeedKind::Info, "Бито — карты в отбой.");
         self.resolve_finished(true);
@@ -780,6 +797,7 @@ impl DurakEngine {
             lucky_ids,
             banter: self.banter.clone(),
             pagon_by: self.pagon_by.clone(),
+            max_attack_slots: self.max_attack_slots(),
         }
     }
 }
@@ -911,6 +929,33 @@ mod tests {
         assert_eq!(e.table_pairs.len(), 2);
         assert_eq!(e.current_actor_id().as_deref(), Some("p1"));
         assert_eq!(e.players[0].hand.len(), 4);
+    }
+
+    #[test]
+    fn bout_limit_uses_defenders_opening_hand_not_remaining_cards() {
+        let mut e = DurakEngine::test_position(
+            vec![
+                hand(&["6c", "8h", "8s", "9c", "10c", "Jc"]),
+                hand(&["8d", "7d", "9s"]),
+            ],
+            vec![],
+            Suit::Diamonds,
+            0,
+            1,
+        );
+        e.attack("p0", &["6c".to_string()]).unwrap();
+        // The defender started the bout with three cards and covered with a
+        // trump eight. Two cards remain in hand, but the bout still allows
+        // three attacks in total — so both remaining eights can be tossed.
+        e.defend("p1", 0, "8d").unwrap();
+        assert_eq!(e.players[1].hand.len(), 2);
+        assert_eq!(e.snapshot_for("p0").max_attack_slots, 3);
+        e.attack("p0", &["8h".to_string()]).unwrap();
+        e.defend("p1", 1, "7d").unwrap();
+        assert_eq!(e.players[1].hand.len(), 1);
+        assert_eq!(e.max_attack_slots(), 3);
+        e.attack("p0", &["8s".to_string()]).unwrap();
+        assert_eq!(e.table_pairs.len(), 3);
     }
 
     #[test]

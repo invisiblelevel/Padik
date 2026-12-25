@@ -24,6 +24,7 @@
     ],
     guideNote: 'Интернет и аккаунты не нужны. Если Windows спросит доступ к сети для хозяина — разреши.',
     games: 'Игра', gamesHint: 'можно сменить до раздачи', gameChoiceAria: 'Выбор игры',
+    solitaireTitle: 'Пасьянс «Паук»', solitaireDesc: 'Классическая косынка на 104 карты. Один игрок, без сети и ботов.', solitaireSolo: 'Одиночная игра', solitaireCta: 'Играть', solitaireAria: 'Открыть пасьянс «Паук»',
     durakTitle: 'Дурак', durakDesc: 'Подкидной, переводной, с козырем. Джокер на фарт бьёт любую карту.', players: '2–6 игроков', deckMeta: '24 / 36 / 52',
     pokerTitle: 'Техасский холдем', pokerDesc: 'Безлимитный холдем: две карты, пять в центре, банк и характер.', pokerMeta: 'флеши и блефы',
     joinIntroTitle: 'Адрес стола', joinIntro: 'Хозяин видит его в лобби. Цифры и порт — как на экране, без пробелов.',
@@ -57,6 +58,7 @@
     ],
     guideNote: 'No internet or accounts needed. If Windows asks for network access on the host device — allow it.',
     games: 'Game', gamesHint: 'you can change it before the deal', gameChoiceAria: 'Game choice',
+    solitaireTitle: 'Spider Solitaire', solitaireDesc: 'Classic 104-card patience. One player, no network or bots.', solitaireSolo: 'Solo game', solitaireCta: 'Play', solitaireAria: 'Open Spider Solitaire',
     durakTitle: 'Durak', durakDesc: 'Attack, defend, pass on — with trumps. A lucky Joker beats any card.', players: '2–6 players', deckMeta: '24 / 36 / 52',
     pokerTitle: 'Texas Hold’em', pokerDesc: 'No-limit Hold’em: two cards, five in the middle, a pot and a bit of nerve.', pokerMeta: 'flushes & bluffs',
     joinIntroTitle: 'Table address', joinIntro: 'The host sees it in the lobby. Type the digits and port exactly as shown, without spaces.',
@@ -197,6 +199,17 @@
               <span class="tile-check" class:on={mode === 'poker'}>{#if mode === 'poker'}<Icon name="check" size={16} />{/if}</span>
             </button>
           </div>
+          {#if netTab === 'bots'}
+            <button class="solitaire-teaser" type="button" onclick={() => app.openSolitaire()} aria-label={S.solitaireAria}>
+              <span class="teaser-spider" aria-hidden="true"><Icon name="spider" size={30} /></span>
+              <span class="teaser-copy">
+                <small>03 · {S.solitaireSolo}</small>
+                <strong>{S.solitaireTitle}</strong>
+                <span>{S.solitaireDesc}</span>
+              </span>
+              <span class="teaser-go">{S.solitaireCta} <Icon name="arrow-right" size={16} /></span>
+            </button>
+          {/if}
         {/if}
       </div>
 
@@ -416,6 +429,49 @@
     flex-direction: column;
     gap: 13px;
   }
+  .solitaire-teaser {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 11px;
+    padding: 12px 14px;
+    border: 1px solid rgba(244, 223, 189, 0.14);
+    border-radius: 14px;
+    background:
+      radial-gradient(ellipse at 15% 20%, rgba(174, 205, 162, 0.12), transparent 45%),
+      linear-gradient(135deg, rgba(22, 45, 33, 0.8), rgba(9, 15, 11, 0.7));
+    color: var(--cream);
+    text-align: left;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    animation: fade-up 0.55s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+    animation-delay: 0.1s;
+  }
+  .solitaire-teaser:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: rgba(255, 207, 140, 0.45);
+    background:
+      radial-gradient(ellipse at 15% 20%, rgba(174, 205, 162, 0.18), transparent 45%),
+      linear-gradient(135deg, rgba(28, 57, 42, 0.9), rgba(11, 19, 14, 0.82));
+  }
+  .teaser-spider {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(244, 223, 189, 0.2);
+    border-radius: 12px;
+    background: radial-gradient(circle at 35% 25%, #416652, #1a2d22);
+    color: #e4c38c;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  .teaser-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+  .teaser-copy small { color: var(--amber); font-family: var(--font-label); font-size: 8.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.2; }
+  .teaser-copy strong { color: #f5e7d0; font-family: var(--font-display); font-size: 21px; font-weight: 400; line-height: 1.1; }
+  .teaser-copy > span { color: #a9a08f; font-size: 10.5px; line-height: 1.4; }
+  .teaser-go { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; color: #f0cc94; font-family: var(--font-label); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
   .game-tile {
     position: relative;
     display: flex;
@@ -1198,5 +1254,13 @@
     .luck-block { padding: 9px 11px 6px; }
     .setup-footer { margin-top: 12px; }
     .footnote { margin-top: 7px; }
+  }
+  @media (max-width: 640px) {
+    .solitaire-teaser { gap: 9px; margin-top: 9px; padding: 9px 10px; border-radius: 12px; }
+    .teaser-spider { width: 39px; height: 39px; border-radius: 10px; }
+    .teaser-spider :global(svg) { width: 25px; height: 25px; }
+    .teaser-copy strong { font-size: 19px; }
+    .teaser-copy > span { display: none; }
+    .teaser-go { font-size: 9px; }
   }
 </style>

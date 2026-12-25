@@ -124,6 +124,7 @@ export interface GameSnapshot {
   luckyIds: string[];
   banter: BanterLine | null;
   pagonBy: string[];
+  maxAttackSlots: number;
 }
 
 export type ClientCommand =

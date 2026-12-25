@@ -63,7 +63,8 @@ body,
 .picker-screen,
 .lobby-screen,
 .durak-screen,
-.poker-screen {
+.poker-screen,
+.sol-screen {
   height: 100% !important;
 }
 

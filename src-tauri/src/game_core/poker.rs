@@ -1115,6 +1115,7 @@ impl PokerEngine {
             lucky_ids,
             banter: self.banter.clone(),
             pagon_by: Vec::new(),
+            max_attack_slots: 0,
         }
     }
 }

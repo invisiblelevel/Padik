@@ -396,6 +396,9 @@ pub struct GameSnapshot {
     /// Durak only: players who left the game with a six as their last card.
     #[serde(default)]
     pub pagon_by: Vec<String>,
+    /// Durak only: how many attack slots this bout has left.
+    #[serde(default)]
+    pub max_attack_slots: usize,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

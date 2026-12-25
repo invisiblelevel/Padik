@@ -463,7 +463,7 @@
 
 <style>
   .poker-screen { position: relative; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: radial-gradient(ellipse at 50% 20%, #1d211c 0%, #0d100e 55%, #060807 100%); color: var(--cream); isolation: isolate; }
-  .poker-stage { --ck: var(--card-ratio, 1); --board-w: clamp(58px, 9.2vh, 90px); --hole-w: clamp(68px, 11vh, 106px); flex: 1; min-height: 0; width: 100%; max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 7px; padding: 54px calc(16px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(16px + var(--safe-left)); }
+  .poker-stage { --ck: var(--card-ratio, 1); --board-w: clamp(58px, 9.2vh, 90px); --hole-w: clamp(68px, 11vh, 106px); flex: 1; min-height: 0; width: 100%; max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 7px; padding: calc(54px + var(--safe-top)) calc(16px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(16px + var(--safe-left)); }
 
   .opponents { position: relative; z-index: 45; flex: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; min-height: 46px; padding: 1px 2px 2px; }
   .opponent { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 42px; max-width: 250px; padding: 4px 11px 4px 4px; border: 1px solid rgba(244, 223, 189, 0.12); border-radius: 99px; background: rgba(10, 14, 12, 0.68); box-shadow: 0 5px 14px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.045); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); transition: border-color 0.2s ease, opacity 0.2s ease, background 0.2s ease; animation: fade-up 0.35s ease both; }
@@ -597,7 +597,7 @@
     .opp-name { font-size: 11px; }
   }
   @media (max-width: 640px) {
-    .poker-stage { --board-w: clamp(47px, 7.3dvh, 60px); --hole-w: clamp(62px, 16vw, 78px); gap: 4px; padding: 48px calc(7px + var(--safe-right)) calc(4px + var(--safe-bottom)) calc(7px + var(--safe-left)); }
+    .poker-stage { --board-w: clamp(47px, 7.3dvh, 60px); --hole-w: clamp(62px, 16vw, 78px); gap: 4px; padding: calc(48px + var(--safe-top)) calc(7px + var(--safe-right)) calc(4px + var(--safe-bottom)) calc(7px + var(--safe-left)); }
     .opponents { gap: 4px; min-height: 38px; justify-content: flex-start; }
     .opponent { min-height: 35px; padding: 3px 8px 3px 3px; gap: 4px; max-width: 210px; }
     .opp-avatar { width: 26px; height: 26px; font-size: 8px; }
@@ -656,7 +656,7 @@
     .raise-actions .btn { width: 100%; min-height: 45px; }
   }
   @media (max-height: 650px) and (min-width: 641px) {
-    .poker-stage { --board-w: clamp(48px, 9vh, 64px); --hole-w: clamp(58px, 14vh, 76px); gap: 2px; padding-top: 46px; padding-bottom: 3px; }
+    .poker-stage { --board-w: clamp(48px, 9vh, 64px); --hole-w: clamp(58px, 14vh, 76px); gap: 2px; padding-top: calc(46px + var(--safe-top)); padding-bottom: 3px; }
     .opponent { min-height: 35px; padding: 3px 8px 3px 3px; }
     .opp-avatar { width: 27px; height: 27px; font-size: 8.5px; }
     .opp-name { font-size: 11px; }

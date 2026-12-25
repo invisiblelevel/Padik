@@ -15,14 +15,15 @@
     english: 'English',
     russian: 'Русский',
     table: 'Стол',
-    tables: { random: 'Случайный', windowsill: 'Подоконник', stairs: 'Ступеньки', floor: 'Пол' },
-    randomHint: 'Каждый раз новый',
+    tables: { random: 'Случайный', windowsill: 'Подоконник', stairs: 'Ступеньки', floor: 'Пол', green: 'Зелёное сукно' },
+    randomHint: 'Только фото-столы',
+    greenHint: 'Только вручную',
     uiScale: 'Масштаб интерфейса',
     uiScaleHint: 'Текст, меню, кнопки, реплики. 80–140%',
     cardScale: 'Масштаб игровых карт',
     cardScaleHint: 'Только карты: рука, стол, колода. 80–150%',
     banter: 'Трёп ботов',
-    banterHint: 'Короткие реплики в баблах. Без спама и повторов.',
+    banterHint: 'Короткий дворовый базар с жаргоном и матерком. Можно выключить.',
     music: 'Музыка меню',
     musicHint: 'Night Window · mossycairn85',
     musicVolume: 'Громкость музыки',
@@ -44,14 +45,15 @@
     english: 'English',
     russian: 'Русский',
     table: 'Table',
-    tables: { random: 'Random', windowsill: 'Windowsill', stairs: 'Stairs', floor: 'Floor' },
-    randomHint: 'Fresh every game',
+    tables: { random: 'Random', windowsill: 'Windowsill', stairs: 'Stairs', floor: 'Floor', green: 'Green baize' },
+    randomHint: 'Photo tables only',
+    greenHint: 'Manual only',
     uiScale: 'Interface scale',
     uiScaleHint: 'Text, menus, buttons, bubbles. 80–140%',
     cardScale: 'Card scale',
     cardScaleHint: 'Cards only: hand, table, deck. 80–150%',
     banter: 'Bot banter',
-    banterHint: 'Short lines in speech bubbles. No spam, no repeats.',
+    banterHint: 'Short yard talk with slang and strong language. Can be turned off.',
     music: 'Menu music',
     musicHint: 'Night Window · mossycairn85',
     musicVolume: 'Music volume',
@@ -156,7 +158,7 @@
                   {#if theme === 'random'}<span class="thumb-query">?</span>{/if}
                   {#if app.tableTheme === theme}<span class="thumb-check"><Icon name="check" size={13} /></span>{/if}
                 </span>
-                <span class="table-label"><b>{S.tables[theme]}</b>{#if theme === 'random'}<small>{S.randomHint}</small>{/if}</span>
+                <span class="table-label"><b>{S.tables[theme]}</b>{#if theme === 'random'}<small>{S.randomHint}</small>{:else if theme === 'green'}<small>{S.greenHint}</small>{/if}</span>
               </button>
             {/each}
           </div>
@@ -303,7 +305,7 @@
   .lang-btn.active b { font-weight: 700; }
   .lang-btn.active small { color: #4c3319; }
 
-  .table-choice { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .table-choice { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
   .table-tile { display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 5px; border: 1px solid rgba(244, 223, 189, 0.12); border-radius: 10px; background: rgba(5, 9, 7, 0.35); color: var(--cream-soft); text-align: left; transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease; }
   .table-tile:hover { transform: translateY(-2px); border-color: rgba(255, 208, 140, 0.42); background: rgba(25, 31, 25, 0.7); }
   .table-tile.active { border-color: rgba(255, 203, 130, 0.72); background: linear-gradient(180deg, rgba(84, 60, 33, 0.55), rgba(30, 24, 16, 0.6)); box-shadow: 0 0 0 1px rgba(231, 165, 77, 0.1); }
@@ -353,7 +355,7 @@
     .settings-card { width: 100%; max-height: 100%; padding: 19px 14px 0; border-radius: 20px; }
     .settings-head { margin-bottom: 11px; }
     .settings-body { gap: 12px; padding-right: 1px; }
-    .table-choice { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .table-choice { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     .table-thumb { aspect-ratio: 16 / 7; }
     .table-label { flex-direction: row; align-items: baseline; gap: 5px; }
     .table-label small { font-size: 8px; }

@@ -74,7 +74,9 @@
     top: 0;
     left: 0;
     right: 0;
-    z-index: 30;
+    /* Must stay above the opponents row (45): on phones the top safe-area
+       inset can push the corner buttons into the same band as the labels. */
+    z-index: 70;
     display: flex;
     align-items: center;
     justify-content: space-between;

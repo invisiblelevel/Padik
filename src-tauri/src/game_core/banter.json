@@ -1,65 +1,79 @@
 {
   "attack": [
-    { "ru": "Стартуем, {target}. Держи карту.", "en": "Here we go, {target}. Catch." },
-    { "ru": "Смотри, как дворовые ходят, {target}.", "en": "Watch how the yard plays, {target}." },
-    { "ru": "С этой зайдём — не заскучай, {target}.", "en": "Opening with this one — stay sharp, {target}." },
-    { "ru": "Твоя очередь думать, {target}.", "en": "Your turn to think, {target}." },
-    { "ru": "Не люблю долго ждать. Получай.", "en": "I don't like waiting. There you go." }
+    { "ru": "Слышь, {target}, принимай посылку. Базар короткий: ходим.", "en": "Oi, {target}, parcel for you. Short talk: I’m opening." },
+    { "ru": "Стартуем, {target}. Не ссы, тут все свои.", "en": "Here we go, {target}. Don’t sweat it, everyone’s family here." },
+    { "ru": "Первый пошёл, {target}. Держи краба, не жмись.", "en": "First one’s away, {target}. Take it and don’t flinch." },
+    { "ru": "С этой зайдём — посмотрим, из какого ты теста, {target}.", "en": "Let’s open with this one and see what you’re made of, {target}." },
+    { "ru": "Ходи, {target}, не тормози. Тут тебе не сходняк.", "en": "Move it, {target}, don’t drag. This ain’t a committee meeting." },
+    { "ru": "На, держи, {target}. От чистого сердца, бля.", "en": "Here, take it, {target}. Straight from the heart, damn." }
   ],
   "defend": [
-    { "ru": "А вот так? Не ждал, {target}?", "en": "How about that, {target}?" },
-    { "ru": "Кроем. У меня ещё есть чем, {target}.", "en": "Covered. I've still got more, {target}." },
-    { "ru": "Мимо, {target}. Ещё заходи.", "en": "Not today, {target}. Try again." },
-    { "ru": "Спокойно, {target}, не всё так просто.", "en": "Easy, {target}. It's not that simple." },
-    { "ru": "Этот заход я так просто не отдам.", "en": "I'm not giving up this round that easy." }
+    { "ru": "А вот так, {target}? Чё, не ждал такого поворота?", "en": "How about that, {target}? Didn’t see that coming, did ya?" },
+    { "ru": "Кроем, {target}. У меня ещё в загашнике есть, не обломись.", "en": "Covered, {target}. I’ve got more up my sleeve, don’t worry." },
+    { "ru": "Мимо, {target}. Давай ещё, мне не жалко.", "en": "Missed, {target}. Go again, I’ve got plenty." },
+    { "ru": "Чё, думал, я в натуре лох? Это тебе не просто так.", "en": "What, thought I was a chump? Not that easy." },
+    { "ru": "Очко зря не жми, {target}. Я эти карты не просто так держу.", "en": "Don’t clench so hard, {target}. I don’t hold these cards for nothing." },
+    { "ru": "Ща будет красиво. Смотри, {target}, как дворовые отбиваются.", "en": "Watch this, {target}. This is how the yard defends." }
   ],
   "transfer": [
-    { "ru": "Переводим на {target}. Пусть теперь голова болит.", "en": "Passing it on to {target}. Let them worry now." },
-    { "ru": "Эстафета, {target}! Держи ход.", "en": "Relay time, {target}! Your move." },
-    { "ru": "Не мне, а тебе, {target}. Расписывайся.", "en": "Not me — you, {target}. Sign for it." },
-    { "ru": "Смотри, как ход гуляет. Теперь твой, {target}.", "en": "Watch the turn travel. It's yours now, {target}." }
+    { "ru": "Переводим на {target}. Пусть теперь у него голова болит.", "en": "Passing it on to {target}. Let them do the thinking now." },
+    { "ru": "Эстафета, {target}! Не благодари, чисто по-братски.", "en": "Relay time, {target}! No thanks needed — strictly brotherly." },
+    { "ru": "Не мне, а тебе, {target}. Понимай, как хочешь.", "en": "Not me — you, {target}. Take it however you like." },
+    { "ru": "Держи ход, {target}. Чувствуешь, как жареным запахло?", "en": "Your move, {target}. Can you smell something burning?" },
+    { "ru": "Базар переводим на {target}. Всё по понятиям, без обид.", "en": "Passing the talk to {target}. All by the code, no offense." },
+    { "ru": "Короче, {target}, это теперь твоя забота. Не обижайся.", "en": "Bottom line, {target}, this is your problem now. No hard feelings." }
   ],
   "take": [
-    { "ru": "Ладно, забираю. Потом посчитаемся, {target}.", "en": "Fine, I'll take them. We'll settle up later, {target}." },
-    { "ru": "Давай сюда, {target}. Пригодится.", "en": "Hand them over, {target}. I can use those." },
-    { "ru": "Пусть будут у меня. Спасибо за подгон, {target}.", "en": "I'll keep these. Thanks for the gift, {target}." },
-    { "ru": "Забираю банду. Не переживай, {target}.", "en": "I'll take the lot. Don't worry, {target}." }
+    { "ru": "Ладно, {target}, забираю. Потом посчитаемся.", "en": "Fine, {target}, I’ll take them. We’ll settle up later." },
+    { "ru": "Давай сюда, {target}. Премного благодарен, бля.", "en": "Hand them over, {target}. Much obliged, damn." },
+    { "ru": "Спасибо за подгон, {target}. Уважил.", "en": "Thanks for the handout, {target}. Much respect." },
+    { "ru": "Забираю. Не переживай, {target}, я не жадный.", "en": "Taking them. Don’t worry, {target}, I’m not greedy." },
+    { "ru": "Ну нахер, {target}, я лучше карты заберу, чем с тобой спорить.", "en": "Screw it, {target}, I’d rather take the cards than argue with you." },
+    { "ru": "Забираю банду. Считай, что я тебе ещё должен.", "en": "Taking the lot. Consider me in your debt." }
   ],
   "pass": [
-    { "ru": "Бито! Следующий.", "en": "Done! Next." },
-    { "ru": "Всё, завязываем этот заход.", "en": "That's it, closing this round." },
-    { "ru": "Хватит с меня. Пас.", "en": "That's enough for me. Pass." },
-    { "ru": "Нечего добавить. Гуляем дальше.", "en": "Nothing to add. Move along." },
-    { "ru": "Чисто. Следующая раздача.", "en": "All clear. Next hand." }
+    { "ru": "Бито, бля. Следующий.", "en": "Done, damn it. Next." },
+    { "ru": "Всё, завязываем этот заход. Нечего тут ловить.", "en": "That’s it, wrapping this round. Nothing to catch here." },
+    { "ru": "Пасу. Не с моей сегодня удачей.", "en": "Pass. Luck isn’t on my side today." },
+    { "ru": "Чисто. Гуляем дальше.", "en": "All clear. Move along." },
+    { "ru": "Хватит с меня. Кончай базар.", "en": "Enough for me. End of talk." },
+    { "ru": "Хуйня вопрос, закрываем.", "en": "No big deal, closing it." }
   ],
   "pagon": [
-    { "ru": "Всё, ушёл на шестёрке. ПАГОН тебе, дворовый! Это на всю жизнь.", "en": "Out on a six — that's a pagon on you! It stays for life." },
-    { "ru": "Шестёрка на прощание — поздравляю, ты ослушался двора. ПАГОН!", "en": "A six as my last card. Congratulations, you've been officially pagon'd." },
-    { "ru": "Кто уходит на шестёрке, тот вешает пагон. Носи с гордостью.", "en": "Last card six — a pagon is hung. Wear it with pride." },
-    { "ru": "Видел? Шестёрка — последняя. Теперь ты официально с пагоном.", "en": "You just got pagon'd. Even the babushkas at the entrance know." },
-    { "ru": "Пагон влеплен! Даже бабки у подъезда в курсе.", "en": "Six on the way out. Pagon delivered, no refunds." }
+    { "ru": "Всё, ушёл на шестёрке. Пагон тебе, бля! На всю жизнь запомнишь.", "en": "Out on a six. You’ve been pagon’d, damn it! That sticks for life." },
+    { "ru": "Шестёрка на прощание — поздравляю, ты теперь по жизни с пагоном.", "en": "A six on the way out — congrats, you carry a pagon for life now." },
+    { "ru": "Кто уходит на шестёрке, тот вешает пагон. Носи, не снимай.", "en": "Leaving on a six hangs a pagon. Wear it, don’t take it off." },
+    { "ru": "Пагон влеплен! Даже бабки у подъезда ржут.", "en": "Pagon stamped! Even the grandmas by the entrance are laughing." },
+    { "ru": "Шестёрка — последняя. Пиздец тебе, а не победа.", "en": "Six is my last card. You’re screwed, not victorious." },
+    { "ru": "Пагон, пагон, пагон! Передавай привет двору.", "en": "Pagon, pagon, pagon! Give the yard my regards." }
   ],
   "trump_play": [
-    { "ru": "Козырь в деле — не переживай.", "en": "The trump is in play — don't sweat it." },
-    { "ru": "Вот тебе и козырь. Уважай.", "en": "Now that's a trump. Respect it." },
-    { "ru": "Козыри не бесконечные, но этот — мой.", "en": "Trumps don't last forever, but this one's mine." }
+    { "ru": "Козырь в деле, бля! Учись, пока я жив.", "en": "The trump is out, damn it! Learn while I’m still here." },
+    { "ru": "Вот тебе и козырь, не ждал? А он есть.", "en": "Didn’t expect that trump, did ya? Well, here it is." },
+    { "ru": "Козыри не бесконечные, но этот — мой.", "en": "Trumps aren’t endless, but this one’s mine." },
+    { "ru": "Козырнул — и сиди ровно.", "en": "Trumped it — now sit tight." },
+    { "ru": "По козырю, по-братски, без нервов.", "en": "With a trump, brotherly, no nerves." }
   ],
   "low_cards": [
-    { "ru": "У меня осталось пару карт. Считай, ты уже в дураках.", "en": "I'm down to a couple of cards. You're in trouble." },
-    { "ru": "Почти вышел. Чувствуешь, как холодает?", "en": "Almost out. Feeling the chill yet?" },
-    { "ru": "Последние карты на руках. Сейчас будет весело.", "en": "Last cards in hand. It's about to get fun." },
-    { "ru": "Ещё пара заходов — и я свободен.", "en": "A couple more throws and I'm free." }
+    { "ru": "У меня осталось пару карт. Ты уже мысленно в дураках, да?", "en": "I’m down to a couple of cards. Already picturing yourself as the fool, eh?" },
+    { "ru": "Почти вышел. Чувствуешь, как жопа холодеет?", "en": "Almost out. Feeling a chill in your boots?" },
+    { "ru": "Последние карты на руках. Ща будет движуха.", "en": "Last cards in hand. It’s about to get lively." },
+    { "ru": "Ещё пара заходов — и я свободен, а ты — нет.", "en": "A couple more throws and I’m free, while you’re not." },
+    { "ru": "Слышь, я почти на выходе. Готовься, бля.", "en": "Oi, I’m almost out. Get ready, damn it." }
   ],
   "round_end_finished": [
-    { "ru": "Я вышел. Удачи, остальные!", "en": "I'm out. Good luck, everyone else!" },
-    { "ru": "Всё, я в дамках. Догоняйте.", "en": "That's me in the clear. Catch up." },
-    { "ru": "Красиво вышло. Пойду покурю.", "en": "Clean exit. I'm off for a smoke." },
-    { "ru": "Ноль карт — полный порядок.", "en": "Zero cards — all clear." }
+    { "ru": "Я вышел. Удачи, бля, остальные!", "en": "I’m out. Good luck, damn it, everyone else!" },
+    { "ru": "Всё, я в дамках. Догоняйте, неудачники.", "en": "That’s me in the clear. Catch up, losers." },
+    { "ru": "Красиво вышло. Пойду покурю.", "en": "Clean exit. I’m off for a smoke." },
+    { "ru": "Ноль карт — полный порядок. Учись, салага.", "en": "Zero cards — all clear. Learn, rookie." },
+    { "ru": "Свободен! А кто-то остался с носом.", "en": "I’m free! And somebody’s left holding the bag." }
   ],
   "round_end_fool": [
-    { "ru": "Ну и ладно. Я дурак, зато не жадный.", "en": "Fine by me. I'm the fool, but not a greedy one." },
-    { "ru": "Остался с картами. Бывает, что уж там.", "en": "Left holding the cards. Happens." },
-    { "ru": "В этот раз карты не зашли. В следующий отыграюсь.", "en": "Cards didn't fall my way. I'll get them next time." },
-    { "ru": "Смеётесь? Смейтесь. Я ещё вернусь.", "en": "Laugh it up. I'll be back." }
+    { "ru": "Ну и ладно. Я дурак, зато не жадный.", "en": "Fine by me. I’m the fool, but not a greedy one." },
+    { "ru": "Остался с картами. Бывает, что уж там.", "en": "Left holding the cards. It happens, whatever." },
+    { "ru": "В этот раз карты не зашли. В следующий отыграюсь.", "en": "Cards didn’t fall my way. I’ll get them next time." },
+    { "ru": "Смеётесь? Смейтесь, бля. Я ещё вернусь.", "en": "Laugh it up, damn it. I’ll be back." },
+    { "ru": "Всё, я дурак. Зато не в тюрьме, и то хлеб.", "en": "Alright, I’m the fool. At least I’m not in jail — that’s something." },
+    { "ru": "Эх, обули, как лоха. Ну ничего, завтра по-другому ляжет.", "en": "Eh, they played me like a sucker. Never mind, tomorrow’s a new deal." }
   ]
 }

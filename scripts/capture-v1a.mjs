@@ -75,6 +75,22 @@ async function capture(lang) {
   await page.locator('.hero-btn').first().click();
   await page.waitForSelector('.picker-screen');
   await shot('picker');
+  // Spider Solitaire is reachable from the offline picker.
+  await page.locator('.solitaire-teaser').click();
+  await page.waitForSelector('.sol-screen');
+  await page.waitForTimeout(650);
+  await shot('solitaire');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(450);
+  await shot('solitaire-mobile');
+  await page.setViewportSize({ width: 1360, height: 860 });
+  await page.waitForTimeout(250);
+  await page.locator('.sol-back-btn').click();
+  await page.waitForSelector('.menu-screen');
+  await page.waitForTimeout(300);
+  await page.locator('.hero-btn').first().click();
+  await page.waitForSelector('.picker-screen');
+  await page.waitForTimeout(250);
   await page.locator('.submit-btn').click();
   await page.waitForSelector('.lobby-screen');
   await page.locator('.bot-card').first().click();

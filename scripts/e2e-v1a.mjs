@@ -57,7 +57,7 @@ await page.waitForTimeout(220);
 
 await page.locator('.top-icon').nth(1).click();
 await page.waitForSelector('.settings-card');
-check('settings has language, table, two scales, banter and music', await page.locator('.settings-card .lang-btn').count() === 3 && await page.locator('.settings-card .table-tile').count() === 4 && await page.locator('.settings-card .scale-slider').count() >= 3 && await page.locator('.settings-card .settings-switch').count() === 3);
+check('settings has language, five tables, two scales, banter and music', await page.locator('.settings-card .lang-btn').count() === 3 && await page.locator('.settings-card .table-tile').count() === 5 && await page.locator('.settings-card .scale-slider').count() >= 3 && await page.locator('.settings-card .settings-switch').count() === 3);
 const setRange = async (index, value) => {
   await page.locator('.settings-card .scale-slider').nth(index).evaluate((el, v) => { el.value = String(v); el.dispatchEvent(new Event('input', { bubbles: true })); }, value);
   await page.waitForTimeout(120);
@@ -84,6 +84,34 @@ await page.waitForTimeout(250);
 
 await page.locator('.hero-btn').first().click();
 await page.waitForSelector('.picker-screen');
+// Spider Solitaire: 104 cards, 10 columns, 50 in stock, deal/undo.
+await page.locator('.solitaire-teaser').click();
+await page.waitForSelector('.sol-screen');
+await page.waitForTimeout(350);
+check('Spider Solitaire uses the shared yard photo-table style, not a retro green table', await page.locator('.sol-screen .sol-table-photo').count() === 1 && /(windowsill|stairs|floor)/.test(await page.locator('.sol-screen .sol-table-photo').getAttribute('src') || '') && await page.locator('.sol-screen .sol-table-veil').count() === 1);
+const solitaireStart = await page.evaluate(() => ({
+  columns: document.querySelectorAll('.sol-column').length,
+  tableau: document.querySelectorAll('.sol-column .sol-card').length,
+  stock: (document.querySelector('.stock-badge')?.textContent || '').trim(),
+}));
+check('Spider Solitaire opens with 10 columns, 54 tableau cards and 50 in stock', solitaireStart.columns === 10 && solitaireStart.tableau === 54 && solitaireStart.stock === '50', JSON.stringify(solitaireStart));
+await page.locator('.sol-stock-btn').click();
+await page.waitForTimeout(300);
+const afterDeal = await page.evaluate(() => ({
+  stock: (document.querySelector('.stock-badge')?.textContent || '').trim(),
+  moves: document.querySelector('.sol-counts')?.innerText || '',
+  undoDisabled: document.querySelector('.sol-tool-group .winbtn:nth-child(2)')?.disabled,
+}));
+await page.locator('.sol-tool-group .winbtn:nth-child(2)').click();
+await page.waitForTimeout(300);
+const afterUndo = await page.evaluate(() => ({ stock: (document.querySelector('.stock-badge')?.textContent || '').trim(), undoDisabled: document.querySelector('.sol-tool-group .winbtn:nth-child(2)')?.disabled }));
+check('Spider stock deal adds ten cards and Undo restores the deal', afterDeal.stock === '40' && afterDeal.undoDisabled === false && afterUndo.stock === '50' && afterUndo.undoDisabled === true, JSON.stringify({ afterDeal, afterUndo }));
+await page.locator('.sol-back-btn').click();
+await page.waitForSelector('.menu-screen');
+await page.waitForTimeout(250);
+await page.locator('.hero-btn').first().click();
+await page.waitForSelector('.picker-screen');
+await page.waitForTimeout(200);
 await page.locator('.submit-btn').click();
 await page.waitForSelector('.lobby-screen');
 await page.locator('.bot-card').first().click();
@@ -122,6 +150,19 @@ const bounds = await page.evaluate(() => {
   return { hand: r('.hand'), table: r('.table-zone'), dock: r('.durak-dock'), w: innerWidth, h: innerHeight, scrollW: document.documentElement.scrollWidth };
 });
 check('mobile Durak fits the viewport', bounds.scrollW <= bounds.w && bounds.table && bounds.table.t <= bounds.h && bounds.hand && bounds.hand.b <= bounds.h + 1 && bounds.dock && bounds.dock.b <= bounds.h + 1, JSON.stringify(bounds));
+// A phone safe-area inset (status bar) must not let opponent labels cover the corner buttons.
+await page.evaluate(() => document.documentElement.style.setProperty('--safe-top', '28px'));
+await page.waitForTimeout(200);
+const safeHit = await page.evaluate(() => {
+  const buttons = [...document.querySelectorAll('.top-actions .top-btn')];
+  return buttons.length === 2 && buttons.every((b) => { const r = b.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!hit?.closest('.top-btn'); });
+});
+check('mobile safe-area inset does not block the corner buttons', safeHit);
+await page.locator('.top-actions .top-btn').first().click();
+await page.waitForSelector('.settings-card');
+check('mobile settings button opens the settings modal', await page.locator('#settings-title').count() === 1);
+await page.locator('.modal-close').first().click();
+await page.evaluate(() => document.documentElement.style.removeProperty('--safe-top'));
 check('no page errors during the smoke flow', errors.length === 0, errors.slice(0, 3).join(' | '));
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length}/${results.length} checks passed`);

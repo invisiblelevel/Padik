@@ -11,7 +11,7 @@
   const ru = {
     kicker: 'Знакомство',
     title: 'Об игре',
-    version: 'версия 1.0A',
+    version: 'версия 1.0.1A',
     lead: '«Падик» — два дворовых хита в одном приложении: подкидной дурак и техасский холдем. Без аккаунтов, рекламы и обязательного интернета: играй с ботами или собирай своих по Wi‑Fi.',
     facts: ['Офлайн и LAN', 'English / Русский', '3 стола · 3 уровня ботов'],
     developer: 'Разработчик',
@@ -35,7 +35,7 @@
   const en = {
     kicker: 'The story',
     title: 'About the game',
-    version: 'version 1.0A',
+    version: 'version 1.0.1A',
     lead: 'Padik brings two yard classics together: podkidnoy Durak and Texas Hold’em. No accounts, no ads and no mandatory internet: play bots or gather your people over Wi‑Fi.',
     facts: ['Offline & LAN', 'English / Русский', '3 tables · 3 bot levels'],
     developer: 'Developer',

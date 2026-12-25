@@ -376,6 +376,7 @@ pub fn decide_durak_move(engine: &DurakEngine, bot_id: &str, cfg: &BotConfig) ->
                     1
                 };
                 let mut chosen: Vec<String> = Vec::new();
+                let mut chosen_rank: Option<u8> = None;
                 for c in candidates {
                     if chosen.len() >= max_toss {
                         break;
@@ -385,6 +386,15 @@ pub fn decide_durak_move(engine: &DurakEngine, bot_id: &str, cfg: &BotConfig) ->
                     }
                     if c.joker {
                         continue;
+                    }
+                    // A single toss must be one rank. The medium bot used to
+                    // grab several table ranks at once once extra slots opened.
+                    if let Some(rank) = chosen_rank {
+                        if c.rank != rank {
+                            continue;
+                        }
+                    } else {
+                        chosen_rank = Some(c.rank);
                     }
                     chosen.push(c.id.clone());
                 }
